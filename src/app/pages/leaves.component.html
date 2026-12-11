@@ -1,0 +1,143 @@
+<app-shell section="Congés">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Temps de travail</p>
+      <h1 class="page-title">Congés et absences</h1>
+      <p class="page-subtitle">Consultez les soldes et traitez les demandes de votre équipe.</p>
+    </div>
+    <button class="btn" (click)="dialogOpen = true"><svg lucideIcon="plus" size="18"></svg>Nouvelle demande</button>
+  </div>
+  <section class="stats-grid" aria-label="Résumé des congés">
+    @for (stat of stats; track stat.label; let first = $first) {
+      <article class="card stat-card" [class.gradient]="first">
+        <div class="stat-top"><span>{{stat.label}}</span><svg [lucideIcon]="stat.icon" size="20"></svg></div>
+        <p class="stat-value">{{stat.value}}</p>
+        <p class="stat-detail">{{stat.detail}}</p>
+      </article>
+    }
+  </section>
+  <div class="content-grid">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Demandes récentes</h2>
+          <p class="tiny muted mt-03">Validez ou refusez les absences en attente.</p>
+        </div>
+        <div class="filter-tabs">
+          @for (item of filters; track item) {
+            <button type="button" [class.active]="filter === item" (click)="filter = item">{{item}}</button>
+          }
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table-min-760">
+          <thead>
+          <tr>
+            <th>Employé</th>
+            <th>Période</th>
+            <th>Durée</th>
+            <th>Statut</th>
+            <th class="text-right">Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+            @for (request of visibleRequests; track request.id) {
+              @let employee = employeeById(request.employeeId);
+              @if (employee) {
+                <tr>
+                  <td>
+                    <div class="person"><span class="avatar avatar-secondary">{{getInitials(employee.name)}}</span><span><a [routerLink]="['/employes', employee.id]"><strong>{{employee.name}}</strong></a><span class="person-sub">{{request.type}}</span></span></div>
+                  </td>
+                  <td><span class="small">{{request.start}}</span><span class="person-sub">au {{request.end}}</span></td>
+                  <td><strong>{{request.days}} j</strong></td>
+                  <td><span class="badge" [class.badge-warning]="request.status === 'En attente'" [class.badge-success]="request.status === 'Approuvé'" [class.badge-danger]="request.status === 'Refusé'">{{request.status}}</span></td>
+                  <td class="text-right">
+                    @if (request.status === 'En attente') {
+                      <div class="row-end-gap-xs">
+                        <button class="btn btn-success btn-sm" (click)="updateStatus(request.id, 'Approuvé')"><svg lucideIcon="check" size="16"></svg>Approuver</button>
+                        <button class="icon-button text-danger" [attr.aria-label]="'Refuser la demande de ' + employee.name" (click)="updateStatus(request.id, 'Refusé')"><svg lucideIcon="x" size="17"></svg></button>
+                      </div>
+                    }
+                    @else {
+                      <span class="tiny muted">Traitée</span>
+                    }
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+        @if (visibleRequests.length === 0) {
+          <div class="empty-state"><svg lucideIcon="calendar-days" size="32"></svg><strong>Aucune demande dans cette catégorie</strong></div>
+        }
+      </div>
+      <div class="table-footer">{{visibleRequests.length}} demande{{visibleRequests.length > 1 ? 's' : ''}} affichée{{visibleRequests.length > 1 ? 's' : ''}}</div>
+    </section>
+    <aside class="stack">
+      <section class="card card-pad">
+        <div class="row-between">
+          <h2 class="card-title">Soldes disponibles</h2><svg lucideIcon="calendar-days" size="20"></svg>
+        </div>
+        <p class="tiny muted mt-03">Congés payés restants</p>
+        <div class="department-list mt-125">
+          @for (employee of employees().slice(0, 5); track employee.id) {
+            <div>
+              <div class="department-line"><span>{{employee.name}}</span><strong>{{employee.leaveBalance}} j</strong></div>
+              <div class="meter"><span [style.width.%]="employee.leaveBalance / 25 * 100"></span></div>
+            </div>
+          }
+        </div>
+      </section>
+      <section class="card card-pad surface-sidebar">
+        <div class="person"><span class="avatar avatar-sidebar"><svg lucideIcon="sun" size="20"></svg></span>
+          <div>
+            <h2 class="card-title text-sidebar-strong">Prochaine absence</h2>
+            <p class="tiny">Dans 5 jours</p>
+          </div>
+        </div>
+        <p class="mt-125 text-sidebar-strong"><strong>Sophie Gagnon</strong></p>
+        <p class="small mt-03">Du 23 au 27 novembre 2026</p>
+        <div class="info-panel panel-sidebar">Pensez à organiser le relais avec l’équipe Marketing.</div>
+      </section>
+    </aside>
+  </div>
+
+  @if (dialogOpen) {
+    <div class="modal-backdrop" (click)="dialogOpen = false" (keydown.escape)="dialogOpen = false" tabindex="-1">
+      <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="leave-title">
+        <div class="modal-header">
+          <h2 id="leave-title">Nouvelle demande de congé</h2>
+          <p>La demande sera ajoutée avec le statut « En attente ».</p>
+        </div>
+        <form class="form-grid" (ngSubmit)="addRequest()">
+          <label class="field span-2">Employé
+            <select class="select" name="employeeId" [(ngModel)]="newRequest.employeeId" required>
+              <option value="" disabled>Sélectionner un employé</option>
+              @for (employee of employees(); track employee.id) {
+                <option [value]="employee.id">{{employee.name}}</option>
+              }
+            </select>
+          </label>
+          <label class="field span-2">Type d’absence
+            <select class="select" name="type" [(ngModel)]="newRequest.type">
+              <option>Congés payés</option>
+              <option>RTT</option>
+              <option>Congé sans solde</option>
+              <option>Télétravail exceptionnel</option>
+            </select>
+          </label>
+          <label class="field">Date de début
+            <input class="input" type="date" name="start" [(ngModel)]="newRequest.start" required>
+          </label>
+          <label class="field">Date de fin
+            <input class="input" type="date" name="end" [(ngModel)]="newRequest.end" required>
+          </label>
+          <div class="form-actions span-2">
+            <button class="btn btn-outline" type="button" (click)="dialogOpen = false">Annuler</button>
+            <button class="btn" type="submit"><svg lucideIcon="plus" size="17"></svg>Créer la demande</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</app-shell>

@@ -1,5 +1,2 @@
-export class Silo {
-  id: any;
-  libelle: any;
-  description: any;
-}
+export * from '../models/Silo';
+

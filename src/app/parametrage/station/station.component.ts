@@ -5,11 +5,12 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { Station } from '../../model/Station';
 import { StationService } from '../../services/parametrage/station.service';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-station',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, LucideDynamicIcon],
   templateUrl: './station.component.html',
   styleUrl: './station.component.css'
 })

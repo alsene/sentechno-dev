@@ -1,0 +1,74 @@
+<div class="auth-layout auth-layout-immersive">
+  <section class="auth-visual auth-visual-image">
+    <div class="brand brand-light"><span class="brand-mark">E</span><span>Espace Techno Solutions</span></div>
+    <div class="auth-overlay-card">
+      <h1>Bienvenue sur<br><span>E.T.S</span></h1>
+      <p>Le portail RH pour gerer vos employes, contrats et activites quotidiennes.</p>
+      <ul class="auth-bullet-list">
+        <li><span><svg lucideIcon="boxes" size="17"></svg></span><div><strong>Gestion du produit</strong><p>suivez vos produits et operations en temps reel</p></div></li>
+        <li><span><svg lucideIcon="search" size="17"></svg></span><div><strong>Recherchez un employe</strong><p>dans vos equipes en quelques secondes</p></div></li>
+        <li><span><svg lucideIcon="layers" size="17"></svg></span><div><strong>Publiez vos actions</strong><p>depuis votre espace administratif</p></div></li>
+        <li><span><svg lucideIcon="chart-column" size="17"></svg></span><div><strong>Suivez votre activite</strong><p>conges, paie et production au meme endroit</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="auth-main auth-main-soft">
+    <div class="auth-box auth-panel">
+      <div class="auth-heading auth-heading-tight">
+        <h2>{{mode === 'signin' ? 'Se connecter' : mode === 'signup' ? 'Creer un compte' : 'Reinitialiser le mot de passe'}}</h2>
+        <p>{{mode === 'signin' ? 'Accedez a votre espace avec vos identifiants.' : mode === 'signup' ? 'Renseignez vos informations pour activer votre acces.' : 'Un lien de reinitialisation sera envoye a votre e-mail.'}}</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" [class.active]="mode === 'signin'" (click)="changeMode('signin')">Connexion</button>
+        <button type="button" [class.active]="mode === 'signup'" (click)="changeMode('signup')">Inscription</button>
+      </div>
+
+      <form class="auth-form" (ngSubmit)="submit()">
+        @if (mode === 'signup') {
+          <label class="field">Nom complet<input class="input" name="fullName" [(ngModel)]="fullName" required autocomplete="name" placeholder="Votre nom et prenom"></label>
+        }
+
+        <label class="field">Adresse e-mail ou telephone<input class="input" name="email" type="email" [(ngModel)]="email" required autocomplete="email" placeholder="votre.courriel@gmail.com"></label>
+
+        @if (mode !== 'forgot') {
+          <label class="field">{{mode === 'signin' ? 'Code a usage unique / mot de passe' : 'Mot de passe'}}
+            <div class="auth-password-wrap">
+              <input class="input auth-password-input" name="password" [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" required minlength="8" [attr.autocomplete]="mode === 'signin' ? 'current-password' : 'new-password'" placeholder="••••••••">
+              <button
+                type="button"
+                class="auth-password-toggle"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+              >
+                <svg [lucideIcon]="showPassword ? 'eye-off' : 'eye'" size="18"></svg>
+              </button>
+            </div>
+          </label>
+        }
+
+        @if (mode === 'signin') {
+          <button class="link-button" type="button" (click)="changeMode('forgot')">Mot de passe oublie ?</button>
+        }
+
+        @if (error) {
+          <p role="alert" class="alert alert-error">{{error}}</p>
+        }
+        @if (notice) {
+          <p role="status" class="alert alert-success">{{notice}}</p>
+        }
+
+        <button class="btn auth-submit" type="submit" [disabled]="loading !== null">
+          {{loading === 'email' ? 'Veuillez patienter…' : mode === 'signin' ? 'Se connecter' : mode === 'signup' ? 'Creer mon compte' : 'Envoyer le lien'}}
+        </button>
+      </form>
+
+      @if (mode === 'forgot') {
+        <button class="link-button mt-125 w-full" type="button" (click)="changeMode('signin')">Retour a la connexion</button>
+      }
+
+      <p class="auth-legal">Toute activite sur cette plateforme est tracee.</p>
+    </div>
+  </main>
+</div>

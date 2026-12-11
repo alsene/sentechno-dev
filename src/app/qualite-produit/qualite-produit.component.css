@@ -1,49 +1,19 @@
-.sidebar-menu {
-  margin-top: 0.5rem;
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
 }
 
-.sidebar-menu .nav > li > a {
-  padding: 10px 12px;
-  display: block;
-  border-radius: 6px;
-  transition: background-color 0.2s;
+.mini-panel {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--background);
 }
 
-.sidebar-menu .nav > li > a:hover {
-  background-color: #e7f3fe;
-  text-decoration: none;
-}
-
-/* On mobile, show sidebar above main content */
-@media (max-width: 767px) {
-  .qualite-layout {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .qualite-sidebar {
-    order: -1;
-    margin-bottom: 12px;
-  }
-
-  .qualite-main {
-    order: 0;
-  }
-
-  .sidebar-menu .nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .sidebar-menu .nav > li {
-    flex: 1 1 auto;
-    min-width: 120px;
-  }
-
-  .sidebar-menu .nav > li > a {
-    text-align: center;
-    font-size: 12px;
-    padding: 8px 6px;
-  }
+.mini-panel h2 {
+  margin: 0;
+  font-size: 1rem;
 }

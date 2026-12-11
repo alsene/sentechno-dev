@@ -1,5 +1,2 @@
-export class TypeProduit {
-  id: any;
-  libelle: any;
-  description: any;
-}
+export * from '../models/TypeProduit';
+

@@ -19,11 +19,13 @@ import { SiloTypeProduitService } from '../services/parametrage/silo-type-produi
 import { StationService } from '../services/parametrage/station.service';
 import { PoidsProduitService } from '../services/parametrage/poids-produit.service';
 import { StationLotService } from '../services/parametrage/station-lot.service';
+import { AppShellComponent } from '../components/app-shell.component';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-produit',
   standalone: true,
-  imports: [FormsModule, CommonModule, NgIf ],
+  imports: [FormsModule, CommonModule, NgIf, AppShellComponent, LucideDynamicIcon],
   templateUrl: './produit.component.html',
   styleUrl: './produit.component.css',
   providers: [DatePipe]
@@ -428,6 +430,20 @@ export class ProduitComponent implements OnInit, OnDestroy {
 
   trackByPage(_index: number, page: number): number {
     return page;
+  }
+
+  getProduitInitials(produit: Produit): string {
+    const source = `${produit?.code ?? ''} ${produit?.siloTypeProduit?.libelle ?? ''}`.trim();
+    if (!source) {
+      return '--';
+    }
+
+    return source
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join('');
   }
 
   private escapeHtml(value: any): string {

@@ -1,33 +1,21 @@
-<div class="row">
-  <div class="col-md-12">
-    <div class="form-group">
-      <label for="adresse-rue">Rue</label>
-      <input id="adresse-rue" class="form-control" type="text" name="adresseRue" [(ngModel)]="data.rue" />
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="form-group">
-      <label for="adresse-ville">Ville</label>
-      <input id="adresse-ville" class="form-control" type="text" name="adresseVille" [(ngModel)]="data.ville" />
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="form-group">
-      <label for="adresse-code-postale">Code postale</label>
-      <input id="adresse-code-postale" class="form-control" type="text" name="adresseCodePostale" [(ngModel)]="data.codePostale" />
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="form-group">
-      <label for="adresse-pays">Pays</label>
-      <input id="adresse-pays" class="form-control" type="text" name="adressePays" [(ngModel)]="data.pays" />
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="form-group">
-      <label for="adresse-province">Province</label>
-      <input id="adresse-province" class="form-control" type="text" name="adresseProvince" [(ngModel)]="data.province" />
-    </div>
-  </div>
+<div class="product-form-grid">
+  <label class="field" for="adresse-numero">Numéro
+    <input id="adresse-numero" class="input" type="text" name="adresseNumero" [(ngModel)]="data.numero" placeholder="Saisir numero rue" />
+  </label>
+  <label class="field" for="adresse-rue">Rue
+    <input id="adresse-rue" class="input" type="text" name="adresseRue" [(ngModel)]="data.rue" placeholder="Saisir la rue" />
+  </label>
+  <label class="field" for="adresse-ville">Ville
+    <input id="adresse-ville" class="input" type="text" name="adresseVille" [(ngModel)]="data.ville" placeholder="Saisir la ville" />
+  </label>
+  <label class="field" for="adresse-code-postale">Code postale
+    <input id="adresse-code-postale" class="input" type="text" name="adresseCodePostale" [(ngModel)]="data.codePostale" placeholder="Saisir le code postal" />
+  </label>
+  <label class="field" for="adresse-pays">Pays
+    <input id="adresse-pays" class="input" type="text" name="adressePays" [(ngModel)]="data.pays" placeholder="Saisir le pays" />
+  </label>
+  <label class="field" for="adresse-province">Province
+    <input id="adresse-province" class="input" type="text" name="adresseProvince" [(ngModel)]="data.province" placeholder="Saisir la province" />
+  </label>
 </div>
 

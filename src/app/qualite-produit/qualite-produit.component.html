@@ -1,53 +1,45 @@
-<div class="container responsive-container">
-  <div class="row qualite-layout">
-    <div class="col-md-10 col-sm-12 qualite-main">
-      <div class="panel panel-primary">
-        <div class="panel-heading">Qualité Produit</div>
-        <div class="panel-body">
-          <ng-container *ngIf="activeSection === 'home'">
-            <p>Contenu principal de la page Qualité Produit.</p>
-            <p>Vous pouvez ajouter ici les informations de suivi, les commandes ou les statistiques.</p>
-          </ng-container>
-          <app-produit-tableau-bord *ngIf="activeSection === 'tableau-bord'"></app-produit-tableau-bord>
-          <app-suivi-produit *ngIf="activeSection === 'qualite'"></app-suivi-produit>
-          <app-produit-fulmine *ngIf="activeSection === 'fulmine'"></app-produit-fulmine>
-          <div *ngIf="activeSection === 'reports'">
-            <p>Section Rapports</p>
-            <p>Affichez ici les rapports de qualité.</p>
-          </div>
-          <div *ngIf="activeSection === 'settings'">
-            <p>Section Paramètres</p>
-            <p>Gérez ici les paramètres de votre application.</p>
-          </div>
-          <div *ngIf="activeSection === 'help'">
-            <p>Section Aide</p>
-            <p>Besoin d'aide ? Contactez le support ou consultez la documentation.</p>
-          </div>
-        </div>
-        <footer class="app-footer">
-          <div class="container">
-            <small>&copy; 2026 Alpha Production — Tous droits réservés.</small>
-          </div>
-        </footer>
-      </div>
+<app-shell section="Qualite produit">
+  <section class="page-heading">
+    <div>
+      <p class="eyebrow">Production</p>
+      <h1 class="page-title">Qualite produit</h1>
+      <p class="page-subtitle">Controle qualite, fumigation et pilotage des lots depuis une seule page.</p>
     </div>
-    <aside class="col-md-2 col-sm-12 qualite-sidebar">
-      <div class="panel panel-info sidebar-menu">
-        <div class="panel panel-primary">
-          <div class="panel-heading">Gestion du produit</div>
-          <div class="panel-body">
-            <ul class="nav nav-pills nav-stacked">
-              <li><a href="#" (click)="showSection('home'); $event.preventDefault()">Tableau de bord</a></li>
-              <li><a href="#" (click)="showSection('tableau-bord'); $event.preventDefault()">Tableau de bord</a></li>
-              <li><a href="#" (click)="showSection('qualite'); $event.preventDefault()">Contrôle qualité</a></li>
-              <li><a href="#" (click)="showSection('fulmine'); $event.preventDefault()">Fumigation</a></li>
-              <li><a href="#" (click)="showSection('reports'); $event.preventDefault()">Rapports</a></li>
-              <li><a href="#" (click)="showSection('settings'); $event.preventDefault()">Paramètres</a></li>
-              <li><a href="#" (click)="showSection('help'); $event.preventDefault()">Aide</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </aside>
-  </div>
-</div>
+  </section>
+
+  <section class="card card-pad stack">
+    <div class="filter-tabs">
+      <button type="button" [class.active]="activeSection === 'home'" (click)="showSection('home')">Apercu</button>
+      <button type="button" [class.active]="activeSection === 'tableau-bord'" (click)="showSection('tableau-bord')">Tableau de bord</button>
+      <button type="button" [class.active]="activeSection === 'qualite'" (click)="showSection('qualite')">Controle qualite</button>
+      <button type="button" [class.active]="activeSection === 'fulmine'" (click)="showSection('fulmine')">Fumigation</button>
+    </div>
+
+    <ng-container *ngIf="activeSection === 'home'">
+      <section class="quick-links">
+        <a class="btn btn-outline" routerLink="/produits">Gestion produits</a>
+        <a class="btn btn-outline" routerLink="/produits/tableau-bord">Tableau de bord produit</a>
+      </section>
+      <p class="small muted">Selectionnez un onglet pour ouvrir la vue detaillee associee.</p>
+    </ng-container>
+
+    <section class="mini-panel" *ngIf="activeSection === 'tableau-bord'">
+      <h2>Tableau de bord produit</h2>
+      <p class="small muted">Accedez a la vue complete pour suivre les indicateurs de production.</p>
+      <a class="btn" routerLink="/produits/tableau-bord">Ouvrir le tableau de bord</a>
+    </section>
+
+    <section class="mini-panel" *ngIf="activeSection === 'qualite'">
+      <h2>Controle qualite</h2>
+      <p class="small muted">Verifiez les conformites, commentaires et decisions de traitement.</p>
+      <app-suivi-produit ></app-suivi-produit>
+
+    </section>
+
+    <section class="mini-panel" *ngIf="activeSection === 'fulmine'">
+      <h2>Fumigation</h2>
+      <p class="small muted">Traitez les lots a fumiger et suivez l'historique des validations.</p>
+      <app-produit-fulmine></app-produit-fulmine>
+    </section>
+  </section>
+</app-shell>

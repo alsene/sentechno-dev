@@ -1,0 +1,52 @@
+<div class="app-layout" [class.menu-open]="isMobileMenuOpen">
+  <aside class="sidebar" id="main-mobile-menu" [attr.aria-hidden]="!isMobileMenuOpen ? true : null">
+    <a routerLink="/" class="brand brand-light" aria-label="Effectif, accueil" (click)="closeMobileMenu()"><span class="brand-mark">E</span><span>E.T.S</span></a>
+    <nav class="side-nav" aria-label="Navigation principale">
+      @for (group of navigation; track group.title) {
+        <section class="nav-group">
+          @if (group.title) {
+            <p class="nav-group-title">{{group.title}}</p>
+          }
+          @for (item of group.items; track item.to) {
+            <a [routerLink]="item.to" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.exact }" (click)="closeMobileMenu()"><svg [lucideIcon]="item.icon" size="18"></svg>{{item.label}}</a>
+          }
+        </section>
+      }
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="review-card"><strong>Revue annuelle</strong><p>32 évaluations restent à compléter.</p><div class="progress"><span class="w-66"></span></div></div>
+      <div class="account-row">
+        @if (auth.account()?.avatarUrl; as avatar) { <img [src]="avatar" alt="" class="avatar avatar-img"> } @else { <span class="avatar avatar-primary">{{initials()}}</span> }
+        <div class="account-copy"><strong>{{auth.account()?.name ?? 'Chargement…'}}</strong><span>{{auth.account()?.roleLabel ?? 'Votre compte'}}</span></div>
+        <button class="icon-button dark" type="button" aria-label="Se déconnecter" (click)="signOut()"><svg lucideIcon="log-out" size="18"></svg></button>
+      </div>
+    </div>
+  </aside>
+  @if (isMobileMenuOpen) {
+    <button class="mobile-menu-backdrop" type="button" aria-label="Fermer le menu" (click)="closeMobileMenu()"></button>
+  }
+
+  <div class="main-column">
+    <header class="topbar">
+      <div class="topbar-row">
+        <button
+          class="icon-button mobile-only"
+          type="button"
+          aria-label="Ouvrir le menu"
+          aria-controls="main-mobile-menu"
+          [attr.aria-expanded]="isMobileMenuOpen"
+          (click)="toggleMobileMenu()">
+          <svg lucideIcon="menu" size="20"></svg>
+        </button>
+        <a routerLink="/" class="brand mobile-brand"><span class="brand-mark">E</span><span>Effectif</span></a>
+        <div class="breadcrumb"><span>Espace de travail</span><span>/</span><strong>{{section()}}</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button notification" type="button" aria-label="Voir les notifications" (click)="notifications()"><svg lucideIcon="bell" size="20"></svg><span></span></button>
+          <button class="icon-button" type="button" aria-label="Se deconnecter" title="Se deconnecter" (click)="signOut()"><svg lucideIcon="log-out" size="18"></svg></button>
+          <span class="avatar avatar-secondary mobile-only">{{initials()}}</span>
+        </div>
+      </div>
+    </header>
+    <main class="page-content"><ng-content /></main>
+  </div>
+</div>

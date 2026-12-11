@@ -1,7 +1,13 @@
-<div class="container responsive-container workflow-page">
-  <div class="panel panel-primary">
-    <div class="panel-heading">Dossier employé</div>
-    <div class="panel-body">
+<app-shell section="Workflow employe">
+  <section class="page-heading">
+    <div>
+      <p class="eyebrow">Ressources humaines</p>
+      <h1 class="page-title">Dossier employe</h1>
+      <p class="page-subtitle">Parcours guide pour completer toutes les informations d'integration.</p>
+    </div>
+  </section>
+  <div class="cadre-cover"></div>
+  <section class="card card-pad workflow-page">
       <div class="workflow-steps-grid">
         <button
           type="button"
@@ -34,65 +40,177 @@
         <app-formation *ngIf="isCurrentStep('formation')" [data]="payload.formation"></app-formation>
         <app-employeur *ngIf="isCurrentStep('employeur')" [data]="payload.employeur"></app-employeur>
 
-        <div *ngIf="isCurrentStep('fin')" class="resume-grid">
-          <div class="resume-card">
-            <h5>Employer</h5>
-            <p><strong>Nom:</strong> {{ payload.employer.nom }}</p>
-            <p><strong>Prenom:</strong> {{ payload.employer.prenom }}</p>
-            <p><strong>Date naissance:</strong> {{ payload.employer.dateNaissance }}</p>
-            <p><strong>Telephone:</strong> {{ payload.employer.telephone }}</p>
-          </div>
-          <div class="resume-card">
+        <div *ngIf="isCurrentStep('recaputilatif')" class="resume-grid">
+          <article class="resume-card">
+            <h5>Identite</h5>
+            <p class="resume-item"><span>Numéro</span><strong>{{ payload.employer.numero }}</strong></p>
+            <p class="resume-item"><span>Nom</span><strong>{{ payload.employer.nom }}</strong></p>
+            <p class="resume-item"><span>Prenom</span><strong>{{ payload.employer.prenom }}</strong></p>
+            <p class="resume-item"><span>Date naissance</span><strong>{{ payload.employer.dateNaissance }}</strong></p>
+            <p class="resume-item"><span>Date embauche</span><strong>{{ payload.employer.dateEmbauche }}</strong></p>
+            <p class="resume-item"><span>Responsable</span><strong>{{ payload.employer.responsable }}</strong></p>
+            <p class="resume-item"><span>Status</span><strong>{{ payload.employer.status || '-' }}</strong></p>
+            <p class="resume-item"><span>Type contrat</span><strong>{{ payload.employer.typeContrat || '-' }}</strong></p>
+            <p class="resume-item"><span>Role</span><strong>{{ payload.employer.role?.libelle || '-' }}</strong></p>
+            <p class="resume-item"><span>Departement</span><strong>{{ payload.employer.departement?.libelle || '-' }}</strong></p>
+            <p class="resume-item"><span>Telephone</span><strong>{{ payload.employer.telephone }}</strong></p>
+          </article>
+
+          <article class="resume-card">
             <h5>Adresse</h5>
-            <p><strong>Rue:</strong> {{ payload.adresse.rue }}</p>
-            <p><strong>Ville:</strong> {{ payload.adresse.ville }}</p>
-            <p><strong>Code postale:</strong> {{ payload.adresse.codePostale }}</p>
-            <p><strong>Pays:</strong> {{ payload.adresse.pays }}</p>
-            <p><strong>Province:</strong> {{ payload.adresse.province }}</p>
-          </div>
-          <div class="resume-card">
+            <p class="resume-item"><span>Rue</span><strong>{{ payload.adresse.rue }}</strong></p>
+            <p class="resume-item"><span>Ville</span><strong>{{ payload.adresse.ville }}</strong></p>
+            <p class="resume-item"><span>Code postale</span><strong>{{ payload.adresse.codePostale }}</strong></p>
+            <p class="resume-item"><span>Pays</span><strong>{{ payload.adresse.pays }}</strong></p>
+            <p class="resume-item"><span>Province</span><strong>{{ payload.adresse.province }}</strong></p>
+          </article>
+
+          <article class="resume-card">
             <h5>Information</h5>
-            <p><strong>Status:</strong> residant({{ payload.information.status.residant ? 'oui' : 'non' }}), etudiant({{ payload.information.status.etudiant ? 'oui' : 'non' }}), visiteur({{ payload.information.status.visiteur ? 'oui' : 'non' }}), travailleur({{ payload.information.status.travailleur ? 'oui' : 'non' }}), citoyen({{ payload.information.status.citoyen ? 'oui' : 'non' }})</p>
-            <p><strong>Piece:</strong> passport({{ payload.information.piece.passport ? 'oui' : 'non' }}), carteResident({{ payload.information.piece.carteResident ? 'oui' : 'non' }}), permisTravaille({{ payload.information.piece.permisTravaille ? 'oui' : 'non' }})</p>
-          </div>
-          <div class="resume-card">
+            <div class="resume-group">
+              <p class="resume-group-title">Status</p>
+              <div class="resume-chip-row">
+                <span class="resume-chip" [class.active]="payload.information.status.residant">Residant</span>
+                <span class="resume-chip" [class.active]="payload.information.status.etudiant">Etudiant</span>
+                <span class="resume-chip" [class.active]="payload.information.status.visiteur">Visiteur</span>
+                <span class="resume-chip" [class.active]="payload.information.status.travailleur">Travailleur</span>
+                <span class="resume-chip" [class.active]="payload.information.status.citoyen">Citoyen</span>
+              </div>
+            </div>
+            <div class="resume-group">
+              <p class="resume-group-title">Piece</p>
+              <div class="resume-chip-row">
+                <span class="resume-chip" [class.active]="payload.information.piece.passport">Passport</span>
+                <span class="resume-chip" [class.active]="payload.information.piece.carteResident">Carte resident</span>
+                <span class="resume-chip" [class.active]="payload.information.piece.permisTravail">Permis travail</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="resume-card">
             <h5>Formation</h5>
-            <p><strong>CV:</strong> {{ payload.formation.cv }}</p>
-            <p><strong>Etude:</strong> secondaire({{ payload.formation.etude.secondaire ? 'oui' : 'non' }}), cgep({{ payload.formation.etude.cgep ? 'oui' : 'non' }}), universitaire({{ payload.formation.etude.universitaire ? 'oui' : 'non' }})</p>
-            <p><strong>Diplome:</strong> bac({{ payload.formation.diplome.bac ? 'oui' : 'non' }}), dess({{ payload.formation.diplome.dess ? 'oui' : 'non' }})</p>
-          </div>
-          <div class="resume-card">
+            <p class="resume-item"><span>CV piece jointe</span><strong>{{ payload.formation.cv || 'Aucun fichier' }}</strong></p>
+            <p class="resume-item"><span>Etude</span><strong>{{ payload.formation.etude?.libelle || 'Aucune selection' }}</strong></p>
+            <p class="resume-item"><span>Diplome</span><strong>{{ payload.formation.diplome?.libelle || 'Aucune selection' }}</strong></p>
+          </article>
+
+          <article class="resume-card resume-card-wide">
             <h5>Employeur</h5>
-            <p><strong>Nom:</strong> {{ payload.employeur.nom }}</p>
-            <p><strong>Adresse:</strong> {{ payload.employeur.adresse }}</p>
-            <p><strong>Telephone:</strong> {{ payload.employeur.telephone }}</p>
-          </div>
+            <p class="resume-item"><span>Nom</span><strong>{{ payload.employeur.nom }}</strong></p>
+            <p class="resume-item"><span>Email</span><strong>{{ payload.employeur.email }}</strong></p>
+            <p class="resume-item"><span>Telephone</span><strong>{{ payload.employeur.telephone }}</strong></p>
+            <p class="resume-item"><span>Numero</span><strong>{{ payload.employeur.numero }}</strong></p>
+            <p class="resume-item"><span>Rue</span><strong>{{ payload.employeur.rue }}</strong></p>
+            <p class="resume-item"><span>Ville</span><strong>{{ payload.employeur.ville }}</strong></p>
+            <p class="resume-item"><span>Province</span><strong>{{ payload.employeur.province }}</strong></p>
+            <p class="resume-item"><span>Pays</span><strong>{{ payload.employeur.pays }}</strong></p>
+            <p class="resume-item"><span>Code postale</span><strong>{{ payload.employeur.codePostale }}</strong></p>
+          </article>
         </div>
       </div>
 
-      <div class="button-row" style="margin-top: 12px;">
-        <button type="button" class="btn btn-default" (click)="previousStep()" [disabled]="currentStep === 0">Precedent</button>
-        <button type="button" class="btn btn-primary" (click)="nextStep()" *ngIf="currentStep < steps.length - 1" [disabled]="!isCurrentStepValid()">Suivant</button>
-        <button type="button" class="btn btn-success" (click)="submit()" *ngIf="currentStep === steps.length - 1" [disabled]="!isCurrentStepValid()">Valider</button>
+      <div class="form-actions workflow-actions">
+        <button type="button" class="btn btn-outline" (click)="previousStep()" [disabled]="currentStep === 0">Precedent</button>
+        <button type="button" class="btn" (click)="isEditingDossier ? submit() : nextStep()" *ngIf="currentStep < steps.length - 1" [disabled]="!isCurrentStepValid() || isSubmitting">{{ isSubmitting ? 'Envoi...' : (isEditingDossier ? 'Mettre a jour' : 'Suivant') }}</button>
+        <button type="button" class="btn" (click)="submit()" *ngIf="currentStep === steps.length - 1" [disabled]="!isCurrentStepValid() || isSubmitting">
+          {{ isSubmitting ? 'Envoi...' : (isEditingDossier ? 'Mettre a jour' : 'Valider') }}
+        </button>
       </div>
 
-      <div class="alert alert-success" *ngIf="submitted" style="margin-top: 12px;">
+      <div class="alert alert-danger workflow-alert" *ngIf="submitError">
+        {{ submitError }}
+      </div>
+
+      <div class="alert alert-success workflow-alert" *ngIf="submitted">
         Workflow termine avec succes.
       </div>
 
-      <div class="panel panel-default" *ngIf="submitted">
+      <!--div class="panel panel-default" *ngIf="submitted">
         <div class="panel-heading">Resume</div>
         <div class="panel-body">
           <pre>{{ payload | json }}</pre>
           <button type="button" class="btn btn-warning btn-sm" (click)="reset()">Nouveau workflow</button>
         </div>
+      </div-->
+  </section>
+
+  <section class="card dossier-list-card">
+    <div class="card-header dossier-list-head">
+      <div>
+        <h3>Liste des dossiers employes</h3>
+        <p>Consultez les dossiers enregistres depuis le backend.</p>
       </div>
-      <footer class="app-footer">
-        <div class="container">
-          <small>&copy; 2026 Alpha Production — Tous droits réservés.</small>
-        </div>
-      </footer>
+      <button type="button" class="btn btn-outline" (click)="reloadDossiersEmployes()" [disabled]="isLoadingDossiers">Recharger</button>
     </div>
-  </div>
-</div>
+
+    <div class="table-wrap" *ngIf="!isLoadingDossiers && !dossiersError">
+      <table class="dossiers-table" *ngIf="dossiersEmployes.length > 0; else noDossiers">
+        <thead>
+          <tr>
+            <th>Employe</th>
+            <th>Telephone</th>
+            <th>Etude</th>
+            <th>Diplome</th>
+            <th>Employeur</th>
+            <th class="action-header">ACTION</th>
+            <th class="text-right">Dossier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let dossier of dossiersEmployes; trackBy: trackByDossier">
+            <td>
+              <div class="person">
+                <span class="avatar avatar-secondary">{{ getDossierInitials(dossier) }}</span>
+                <span>
+                  <strong>{{ dossier.employer.nom }} {{ dossier.employer.prenom }}</strong>
+                  <span class="person-sub">Numero: {{ dossier.employer.numero || '-' }}</span>
+                </span>
+              </div>
+            </td>
+            <td class="muted">{{ dossier.employer.telephone || '-' }}</td>
+            <td class="muted">{{ dossier.formation.etude?.libelle || '-' }}</td>
+            <td class="muted">{{ dossier.formation.diplome?.libelle || '-' }}</td>
+            <td class="muted">{{ dossier.employeur.nom || '-' }}</td>
+            <td class="actions-cell">
+              <button
+                (click)="editDossier(dossier)"
+                class="btn btn-sm btn-outline action-icon-btn"
+                type="button"
+                [attr.aria-label]="'Editer le dossier ' + (dossier.employer.numero || '')"
+                title="Editer">
+                <svg lucideIcon="pencil" size="16"></svg>
+              </button>
+              <button
+                (click)="removeDossier(dossier)"
+                class="btn btn-sm btn-danger action-icon-btn"
+                type="button"
+                [attr.aria-label]="'Supprimer le dossier ' + (dossier.employer.numero || '')"
+                title="Supprimer">
+                <svg lucideIcon="trash-2" size="16"></svg>
+              </button>
+            </td>
+            <td class="text-right">
+              <span class="badge badge-secondary">Enregistre</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #noDossiers>
+        <div class="empty-state">
+          <strong>Aucun dossier employe</strong>
+          <p>Ajoutez un dossier avec le workflow pour l afficher ici.</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <p class="muted dossier-loading" *ngIf="isLoadingDossiers">Chargement des dossiers...</p>
+    <div class="alert alert-danger" *ngIf="dossiersError">{{ dossiersError }}</div>
+
+    <div class="table-footer" *ngIf="!isLoadingDossiers && !dossiersError">
+      <span>{{ dossiersEmployes.length }} dossier{{ dossiersEmployes.length > 1 ? 's' : '' }} affiche{{ dossiersEmployes.length > 1 ? 's' : '' }}</span>
+      <span>Donnees backend</span>
+    </div>
+  </section>
+</app-shell>
 

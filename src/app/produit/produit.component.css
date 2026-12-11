@@ -1,13 +1,1 @@
-.form-frame {
-  width: 100%;
-}
-
-.form-frame .form-group {
-  margin-right: 0;
-}
-
-@media (max-width: 768px) {
-  .form-frame {
-    padding: 16px;
-  }
-}
+/* Styles mutualises dans src/styles.css */

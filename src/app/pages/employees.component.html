@@ -1,0 +1,131 @@
+<app-shell section="Employés">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Gestion de l’effectif</p>
+      <h1 class="page-title">Employés</h1>
+      <p class="page-subtitle">Centralisez les informations et le suivi de votre équipe.</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-outline" (click)="exportEmployees()" [disabled]="filteredEmployees.length === 0"><svg lucideIcon="download" size="18"></svg>Exporter</button>
+      <button class="btn" (click)="dialogOpen = true"><svg lucideIcon="plus" size="18"></svg>Ajouter un employé</button>
+    </div>
+  </div>
+  <section class="stats-grid" aria-label="Résumé des employés">
+    @for (stat of stats; track stat.label; let first = $first) {
+      <article class="card stat-card" [class.gradient]="first">
+        <div class="stat-top"><span>{{stat.label}}</span><svg [lucideIcon]="stat.icon" size="20"></svg></div>
+        <p class="stat-value">{{stat.value}}</p>
+        <p class="stat-detail">{{stat.detail}}</p>
+      </article>
+    }
+  </section>
+  <section class="card">
+    <div class="card-header">
+      <div class="filters full-width">
+      <label class="search-box"><svg lucideIcon="search" size="17"></svg><span class="sr-only">Rechercher un employé</span>
+        <input [(ngModel)]="query" placeholder="Nom, poste ou e-mail…">
+      </label>
+      <label><span class="sr-only">Filtrer par département</span>
+        <select class="select" [(ngModel)]="department">
+          <option value="Tous">Tous les départements</option>
+          @for (item of departments; track item) {
+          <option [value]="item">{{item}}</option>
+          }
+        </select>
+      </label>
+      <label><span class="sr-only">Filtrer par statut</span>
+        <select class="select" [(ngModel)]="status">
+          <option value="Tous">Tous les statuts</option><option>Actif</option>
+          <option>En congé</option>
+          <option>Télétravail</option>
+        </select>
+      </label>
+    </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table-min-850">
+        <thead>
+          <tr>
+            <th>Employé</th>
+            <th>Département</th>
+            <th>Localisation</th>
+            <th>Statut</th>
+            <th class="text-right">Fiche</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (employee of filteredEmployees; track employee.id) {
+            <tr>
+              <td>
+                <a class="person" [routerLink]="['/employes', employee.id]"><span class="avatar avatar-secondary">{{getInitials(employee.name)}}</span><span><strong>{{employee.name}}</strong><span class="person-sub">{{employee.role}}</span></span></a>
+              </td>
+              <td class="muted">{{employee.department}}</td>
+              <td class="muted">{{employee.location}}</td>
+              <td><span class="badge" [class.badge-success]="employee.status === 'Actif'" [class.badge-warning]="employee.status === 'En congé'" [class.badge-secondary]="employee.status === 'Télétravail'">{{employee.status}}</span></td>
+              <td class="text-right"><a class="btn btn-ghost btn-sm" [routerLink]="['/employes', employee.id]" [attr.aria-label]="'Voir la fiche de ' + employee.name">Voir<svg lucideIcon="arrow-up-right" size="16"></svg></a></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (filteredEmployees.length === 0) {
+        <div class="empty-state"><svg lucideIcon="users" size="32"></svg><strong>Aucun résultat</strong>
+          <p>Essayez de modifier votre recherche ou vos filtres.</p>
+          <button class="btn btn-outline mt-1" (click)="resetFilters()">Réinitialiser les filtres</button>
+        </div>
+      }
+    </div>
+    <div class="table-footer"><span>{{filteredEmployees.length}} employé{{filteredEmployees.length > 1 ? 's' : ''}} affiché{{filteredEmployees.length > 1 ? 's' : ''}}</span><span>Données de démonstration</span>
+    </div>
+  </section>
+
+  @if (dialogOpen) {
+    <div class="modal-backdrop" (click)="dialogOpen = false" (keydown.escape)="dialogOpen = false" tabindex="-1">
+      <div class="modal modal-wide" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="new-employee-title">
+        <div class="modal-header"><h2 id="new-employee-title">Nouvel employé</h2><p>Ajoutez les informations principales de votre collaborateur.</p></div>
+        <form class="form-grid" (ngSubmit)="addEmployee()">
+          <label class="field">Nom complet
+            <input class="input" name="name" [(ngModel)]="newEmployee.name" required placeholder="Ex. Aïcha Ndiaye">
+          </label>
+          <label class="field">Poste
+            <input class="input" name="role" [(ngModel)]="newEmployee.role" required placeholder="Ex. Chargée de projet">
+          </label>
+          <label class="field span-2">Adresse e-mail
+            <input class="input" name="email" type="email" [(ngModel)]="newEmployee.email" required placeholder="prenom.nom@effectif.fr">
+          </label>
+          <label class="field">Département
+            <select class="select" name="department" [(ngModel)]="newEmployee.department">
+              @for (item of departments; track item) {
+                <option [value]="item">{{item}}</option>
+              }
+            </select>
+          </label>
+          <label class="field">Statut
+            <select class="select" name="status" [(ngModel)]="newEmployee.status">
+              <option>Actif</option>
+              <option>En congé</option>
+              <option>Télétravail</option>
+            </select>
+          </label>
+          <label class="field">Téléphone
+            <input class="input" name="phone" type="tel" [(ngModel)]="newEmployee.phone" placeholder="+33 6 00 00 00 00">
+          </label>
+          <label class="field">Ville
+            <input class="input" name="location" [(ngModel)]="newEmployee.location" placeholder="Paris, France">
+          </label>
+          <label class="field span-2">Type de contrat
+            <select class="select" name="contract" [(ngModel)]="newEmployee.contract">
+              <option>CDI · Temps plein</option>
+              <option>CDD · Temps plein</option>
+              <option>Stage</option>
+              <option>Alternance</option>
+            </select>
+          </label>
+          <div class="form-actions span-2">
+            <button class="btn btn-outline" type="button" (click)="dialogOpen = false">Annuler</button>
+            <button class="btn" type="submit"><svg lucideIcon="plus" size="17"></svg>Ajouter l’employé</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</app-shell>

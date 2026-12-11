@@ -5,11 +5,13 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { Profil } from '../../model/Profil';
 import { ProfilService } from '../../services/profil/profil.service';
+import { AppShellComponent } from '../../components/app-shell.component';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-profil',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, AppShellComponent, LucideDynamicIcon],
   templateUrl: './profil.component.html',
   styleUrl: './profil.component.css'
 })

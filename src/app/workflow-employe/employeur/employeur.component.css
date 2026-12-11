@@ -2,3 +2,48 @@
   display: block;
 }
 
+.employeur-select-zone {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+.employeur-switch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.employeur-select-zone .field {
+  width: min(100%, 520px);
+}
+
+.employeur-reload-btn {
+  margin-bottom: 0.1rem;
+  white-space: nowrap;
+}
+
+.employeur-load-error {
+  margin-bottom: 0.8rem;
+}
+
+.employeur-details-grid {
+  width: 100%;
+}
+
+.employeur-details-grid input[readonly] {
+  background: var(--muted);
+  color: var(--foreground);
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .employeur-select-zone {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .employeur-select-zone .field,
+  .employeur-reload-btn {
+    width: 100%;
+  }
+}

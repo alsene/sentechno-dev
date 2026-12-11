@@ -1,0 +1,99 @@
+<app-shell section="Paie">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Gestion de la paie</p>
+      <h1 class="page-title">Paie et bulletins</h1>
+      <p class="page-subtitle">Préparez, vérifiez et exportez les éléments de rémunération.</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-outline" (click)="exportPayroll()"><svg lucideIcon="download" size="18"></svg>Exporter</button>
+      <button class="btn" (click)="prepareAll()"><svg lucideIcon="circle-check-big" size="18"></svg>Préparer les bulletins</button>
+    </div>
+  </div>
+  <div class="row-end mb-15">
+    <label><span class="sr-only">Période de paie</span>
+      <select class="select" [(ngModel)]="month">
+        <option>Novembre 2026</option>
+        <option>Octobre 2026</option>
+        <option>Septembre 2026</option>
+      </select>
+    </label>
+  </div>
+  <section class="stats-grid" aria-label="Résumé de la paie">
+    @for (stat of stats; track stat.label) {
+      <article class="card stat-card" [class.gradient]="stat.featured">
+        <div class="stat-top"><span>{{stat.label}}</span><svg [lucideIcon]="stat.icon" size="20"></svg></div>
+        <p class="stat-value stat-value-sm">{{stat.value}}</p>
+        <p class="stat-detail">{{stat.detail}}</p>
+      </article>
+    }
+  </section>
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Bulletins de {{month.toLowerCase()}}</h2>
+        <p class="tiny muted mt-03">Montants fictifs pour la maquette · aucun paiement n’est déclenché.</p>
+      </div>
+      <label class="search-box search-box-sm"><svg lucideIcon="search" size="17"></svg><span class="sr-only">Rechercher un bulletin</span>
+        <input [(ngModel)]="query" placeholder="Rechercher…">
+      </label>
+    </div>
+    <div class="table-wrap">
+      <table class="table-min-920">
+        <thead>
+        <tr>
+          <th>Employé</th>
+          <th>Base</th>
+          <th>Primes</th>
+          <th>Retenues</th>
+          <th>Net à payer</th>
+          <th>Statut</th>
+          <th class="text-right">Bulletin</th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (row of visibleRows; track row.id) {
+            @let ready = readyIds.includes(row.id);
+            <tr>
+              <td>
+                <div class="person"><span class="avatar avatar-secondary">{{getInitials(row.name)}}</span><span><strong>{{row.name}}</strong><span class="person-sub">{{row.role}}</span></span></div>
+              </td>
+              <td>{{formatCurrency(row.base)}}</td>
+              <td class="text-success">+{{formatCurrency(row.bonus)}}</td>
+              <td class="muted">−{{formatCurrency(row.deductions)}}</td>
+              <td><strong>{{formatCurrency(row.net)}}</strong></td>
+              <td><span class="badge" [class.badge-success]="ready" [class.badge-warning]="!ready">{{ready ? 'Prêt' : 'À préparer'}}</span></td>
+              <td class="text-right">
+                <button class="btn btn-ghost btn-sm" (click)="selected = row"><svg lucideIcon="file-text" size="16"></svg>Voir</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (visibleRows.length === 0) {
+        <div class="empty-state">
+          <p>Aucun bulletin ne correspond à cette recherche.</p>
+        </div>
+      }
+    </div>
+    <div class="table-footer">{{visibleRows.length}} bulletin{{visibleRows.length > 1 ? 's' : ''}} affiché{{visibleRows.length > 1 ? 's' : ''}}</div>
+  </section>
+
+  @if (selected) {
+    <div class="modal-backdrop" (click)="selected = null" (keydown.escape)="selected = null" tabindex="-1">
+      <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="payslip-title">
+        <div class="modal-header">
+          <h2 id="payslip-title">Bulletin de {{selected.name}}</h2>
+          <p>{{month}} · {{selected.role}}</p>
+        </div>
+        <div class="payslip">
+          <div class="payslip-row"><span class="muted">Salaire de base</span><strong>{{formatCurrency(selected.base)}}</strong></div>
+          <div class="payslip-row"><span class="muted">Primes</span><strong class="text-success">+{{formatCurrency(selected.bonus)}}</strong></div>
+          <div class="payslip-row"><span class="muted">Retenues estimées</span><strong>−{{formatCurrency(selected.deductions)}}</strong></div>
+          <div class="payslip-row payslip-total"><strong>Net à payer</strong><strong>{{formatCurrency(selected.net)}}</strong></div>
+        </div>
+        <p class="tiny muted mt-1">Ce bulletin est un exemple de présentation. Les montants et retenues ne constituent pas un calcul de paie officiel.</p>
+      </div>
+    </div>
+  }
+</app-shell>

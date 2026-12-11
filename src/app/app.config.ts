@@ -1,12 +1,39 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter} from '@angular/router';
-import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
-
-
+import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+import {
+  provideLucideIcons, LucideLayoutDashboard, LucideUsers, LucideBuilding2, LucideCalendarDays,
+  LucideWallet, LucideSettings, LucideBell, LucideLogOut, LucidePlus, LucideTrendingUp, LucideUserPlus,
+  LucideClock, LucideSearch, LucideArrowUpRight, LucideDownload, LucideLaptop, LucideArrowLeft,
+  LucideBriefcaseBusiness, LucideCircleCheckBig, LucideClock3, LucideFileText, LucideMail, LucideMapPin,
+  LucidePencil, LucidePhone, LucideUserRound, LucideUserRoundX, LucideCalendarCheck, LucideCalendarClock,
+  LucideCheck, LucideSun, LucideX, LucideBanknote, LucideShieldCheck, LucideLockKeyhole, LucideShieldX,
+  LucidePackage, LucideFlaskConical, LucideChartColumn, LucideArchive, LucideWarehouse, LucideTag,
+  LucideScale, LucideFactory, LucideHandshake, LucideIdCard, LucideSlidersHorizontal, LucideUsersRound,
+  LucideInfo, LucideHeadset, LucideDatabase, LucideBellRing, LucideAppWindow, LucideGitBranch,
+  LucideCircleHelp, LucideLayers, LucideEye, LucideEyeOff, LucideBoxes, LucideTrash2,
+  LucideMenu,
+} from '@lucide/angular';
 import { routes } from './app.routes';
-import { provideClientHydration } from '@angular/platform-browser';
-import { authInterceptor } from './services/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true, runCoalescing: true }), provideRouter(routes), provideHttpClient(withFetch(), withInterceptors([authInterceptor])), provideClientHydration()]
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideHttpClient(),
+    provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
+    provideLucideIcons(
+      LucideLayoutDashboard, LucideUsers, LucideBuilding2, LucideCalendarDays, LucideWallet,
+      LucideSettings, LucideBell, LucideLogOut, LucidePlus, LucideTrendingUp, LucideUserPlus,
+      LucideClock, LucideSearch, LucideArrowUpRight, LucideDownload, LucideLaptop, LucideArrowLeft,
+      LucideBriefcaseBusiness, LucideCircleCheckBig, LucideClock3, LucideFileText, LucideMail,
+      LucideMapPin, LucidePencil, LucidePhone, LucideUserRound, LucideUserRoundX, LucideCalendarCheck,
+      LucideCalendarClock, LucideCheck, LucideSun, LucideX, LucideBanknote, LucideShieldCheck,
+      LucideLockKeyhole, LucideShieldX, LucidePackage, LucideFlaskConical, LucideChartColumn,
+      LucideArchive, LucideWarehouse, LucideTag, LucideScale, LucideFactory, LucideHandshake,
+      LucideIdCard, LucideSlidersHorizontal, LucideUsersRound, LucideInfo, LucideHeadset,
+      LucideDatabase, LucideBellRing, LucideAppWindow, LucideGitBranch, LucideCircleHelp, LucideLayers,
+      LucideEye, LucideEyeOff, LucideBoxes, LucideTrash2, LucideMenu,
+    ),
+  ],
 };

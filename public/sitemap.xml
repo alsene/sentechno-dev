@@ -6,12 +6,12 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.sentechno-dev.com/produit</loc>
+    <loc>https://www.sentechno-dev.com/employe</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.sentechno-dev.com/silo</loc>
+    <loc>https://www.sentechno-dev.com/dossierEmploye</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

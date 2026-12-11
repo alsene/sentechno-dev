@@ -1,4 +1,163 @@
 :host {
   display: block;
+  --workflow-link-gap: 0.55rem;
+  --workflow-link-radius: 0.65rem;
+  --workflow-link-padding: 0.6rem 0.75rem;
+  --workflow-link-transition: 0.15s ease;
+}
+
+.workflow-subform h5 {
+  margin: 0 0 0.2rem;
+}
+
+.workflow-product-form-grid {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.workflow-product-form-grid > * {
+  min-width: 0;
+}
+
+.workflow-link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--workflow-link-gap);
+}
+
+.workflow-link-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--workflow-link-radius);
+  padding: var(--workflow-link-padding);
+  background: var(--option-bg, var(--background));
+  color: var(--option-fg, var(--foreground));
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: transform var(--workflow-link-transition), box-shadow var(--workflow-link-transition), border-color var(--workflow-link-transition);
+}
+
+.workflow-link-option:hover {
+  transform: translateY(-1px);
+}
+
+.workflow-link-option:focus-within {
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--primary) 20%, transparent);
+  border-color: var(--primary);
+}
+
+.workflow-link-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.workflow-link-option.active {
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--primary) 25%, transparent);
+  border-color: var(--primary);
+}
+
+.workflow-section-spacing {
+  margin-top: 0.625rem;
+}
+
+.cv-upload-card {
+  border: 1px dashed var(--border);
+  border-radius: 0.75rem;
+  width: 100%;
+  max-width: none;
+  padding: 1rem;
+  background: color-mix(in oklch, var(--background) 92%, var(--primary) 8%);
+}
+
+.cv-upload-card.has-file {
+  border-style: solid;
+  border-color: color-mix(in oklch, var(--primary) 50%, var(--border));
+}
+
+.cv-upload-label {
+  margin-bottom: 0;
+}
+
+.cv-upload-help {
+  margin: 0.35rem 0 0;
+  font-size: 0.76rem;
+  color: var(--muted-foreground, #6b7280);
+}
+
+.cv-attachment {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 0.6rem;
+  border: 1px solid color-mix(in oklch, var(--primary) 25%, var(--border));
+  background: color-mix(in oklch, var(--background) 88%, var(--primary) 12%);
+}
+
+.cv-pill {
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #1e3a8a;
+  background: color-mix(in oklch, #3b82f6 16%, white);
+}
+
+.cv-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.84rem;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cv-remove-btn {
+  flex-shrink: 0;
+}
+
+.cv-empty {
+  margin-top: 0.65rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--muted-foreground, #6b7280);
+  background: color-mix(in oklch, var(--background) 96%, black 4%);
+}
+
+.etude-color-1 { --option-bg: color-mix(in oklch, #3b82f6 16%, white); --option-fg: #1e3a8a; }
+.etude-color-2 { --option-bg: color-mix(in oklch, #14b8a6 16%, white); --option-fg: #0f766e; }
+.etude-color-3 { --option-bg: color-mix(in oklch, #8b5cf6 14%, white); --option-fg: #5b21b6; }
+
+.diplome-color-1 { --option-bg: color-mix(in oklch, #f59e0b 16%, white); --option-fg: #92400e; }
+.diplome-color-2 { --option-bg: color-mix(in oklch, #22c55e 16%, white); --option-fg: #166534; }
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-link-option {
+    transition: none;
+  }
+
+  .workflow-link-option:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .workflow-product-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-attachment {
+    flex-wrap: wrap;
+  }
 }
 

@@ -1,5 +1,2 @@
-export class Station {
-  id: any;
-  libelle: any;
-  typeStation: any;
-}
+export * from '../models/Station';
+

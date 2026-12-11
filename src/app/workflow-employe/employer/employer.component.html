@@ -1,27 +1,74 @@
-<div class="row">
-  <div class="col-md-6">
-    <div class="form-group">
-      <label for="employer-nom">Nom</label>
-      <input id="employer-nom" class="form-control" type="text" name="employerNom" [(ngModel)]="data.nom" />
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="form-group">
-      <label for="employer-prenom">Prenom</label>
-      <input id="employer-prenom" class="form-control" type="text" name="employerPrenom" [(ngModel)]="data.prenom" />
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="form-group">
-      <label for="employer-date-naissance">Date de naissance</label>
-      <input id="employer-date-naissance" class="form-control" type="date" name="employerDateNaissance" [(ngModel)]="data.dateNaissance" />
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="form-group">
-      <label for="employer-telephone">Telephone</label>
-      <input id="employer-telephone" class="form-control" type="text" name="employerTelephone" [(ngModel)]="data.telephone" />
-    </div>
-  </div>
-</div>
+<div class="product-form-grid">
+  <label class="field" for="employer-numero">Numéro
+    <input id="employer-numero" class="input" type="text" name="employerNumero" [(ngModel)]="data.numero" placeholder="Saisir le numero" />
+  </label>
+  <label class="field" for="employer-nom">Nom
+    <input id="employer-nom" class="input" type="text" name="employerNom" [(ngModel)]="data.nom" placeholder="Saisir le nom" />
+  </label>
+  <label class="field" for="employer-prenom">Prenom
+    <input id="employer-prenom" class="input" type="text" name="employerPrenom" [(ngModel)]="data.prenom" placeholder="Saisir le prenom" />
+  </label>
+  <label class="field" for="employer-date-naissance">Date de naissance
+    <input id="employer-date-naissance" class="input" type="date" name="employerDateNaissance" [(ngModel)]="data.dateNaissance" placeholder="Selectionner une date" />
+  </label>
+  <label class="field" for="employer-telephone">Telephone
+    <input id="employer-telephone" class="input" type="text" name="employerTelephone" [(ngModel)]="data.telephone" placeholder="Saisir le telephone" />
+  </label>
 
+  <label class="field" for="employer-date-embauche">Date d embauche
+    <input id="employer-date-embauche" class="input" type="date" name="employerDateEmbauche" [(ngModel)]="data.dateEmbauche" />
+  </label>
+
+  <label class="field" for="employer-responsable">Responsable
+    <input id="employer-responsable" class="input" type="text" name="employerResponsable" [(ngModel)]="data.responsable" placeholder="Saisir le responsable" />
+  </label>
+
+  <div class="field qa-switch-field">
+    <label for="employer-manager">Manager</label>
+    <div class="qa-switch-row">
+      <label class="switch" for="employer-manager">
+        <input id="employer-manager" type="checkbox" name="employerManager" [(ngModel)]="data.manager" />
+        <span class="slider"></span>
+      </label>
+      <span class="switch-label">{{ data.manager ? 'Oui' : 'Non' }}</span>
+    </div>
+  </div>
+
+  <label class="field" for="employer-status">Status
+    <select id="employer-status" class="select" name="employerStatus" [(ngModel)]="data.status">
+      <option [ngValue]="''" disabled>Selectionner un status</option>
+      <option *ngFor="let status of statusOptions" [ngValue]="status">{{ status }}</option>
+    </select>
+  </label>
+
+  <label class="field" for="employer-type-contrat">Type de contrat
+    <select id="employer-type-contrat" class="select" name="employerTypeContrat" [(ngModel)]="data.typeContrat">
+      <option [ngValue]="''" disabled>Selectionner un type de contrat</option>
+      <option *ngFor="let typeContrat of typeContratOptions" [ngValue]="typeContrat">{{ typeContrat }}</option>
+    </select>
+  </label>
+
+  <label class="field" for="employer-role">Role
+    <select
+      id="employer-role"
+      class="select"
+      name="employerRole"
+      [(ngModel)]="data.role"
+      [compareWith]="compareById">
+      <option [ngValue]="null" disabled>Selectionner un role</option>
+      <option *ngFor="let role of roles" [ngValue]="role">{{ role.libelle }}</option>
+    </select>
+  </label>
+
+  <label class="field" for="employer-departement">Departement
+    <select
+      id="employer-departement"
+      class="select"
+      name="employerDepartement"
+      [(ngModel)]="data.departement"
+      [compareWith]="compareById">
+      <option [ngValue]="null" disabled>Selectionner un departement</option>
+      <option *ngFor="let departement of departements" [ngValue]="departement">{{ departement.libelle }}</option>
+    </select>
+  </label>
+</div>

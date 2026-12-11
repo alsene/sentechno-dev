@@ -5,11 +5,13 @@ import { FormsModule, FormGroup, FormBuilder, Validators, AbstractControl, Valid
 import { CommonModule } from '@angular/common';
 import { UtitlisateurService } from '../services/utilisateur/utitlisateur.service';
 import { Utilisateur } from "../model/Utilisateur";
+import { AppShellComponent } from '../components/app-shell.component';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-utilisateur',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, AppShellComponent, LucideDynamicIcon],
   templateUrl: './utilisateur.component.html',
   styleUrl: './utilisateur.component.css'
 })
@@ -39,8 +41,8 @@ export class UtilisateurComponent implements OnInit {
         this.signUpForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [
-        Validators.required, 
-        Validators.minLength(8), 
+        Validators.required,
+        Validators.minLength(8),
         Validators.pattern('')
         //Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{7,}')
       ]],
@@ -51,7 +53,7 @@ export class UtilisateurComponent implements OnInit {
   passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
     const password = control.get('password');
     const confirmPassword = control.get('confirmPassword');
-    
+
     if (password && confirmPassword && password.value !== confirmPassword.value) {
       return { passwordsMismatch: true };
     }

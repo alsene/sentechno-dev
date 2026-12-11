@@ -1,29 +1,8 @@
 .workflow-page {
-  max-width: 1120px;
+  width: 100%;
+  max-width: none;
 }
-
-.workflow-breadcrumb {
-  text-align: center;
-  color: #4a4a4a;
-  margin-bottom: 6px;
-}
-
-.workflow-breadcrumb .sep {
-  margin: 0 8px;
-  color: #8a8a8a;
-}
-
-.workflow-title {
-  text-align: center;
-  margin: 4px 0;
-  color: #666;
-}
-
-.workflow-subtitle {
-  text-align: center;
-  color: #777;
-  margin-bottom: 12px;
-}
+/* Suppression des anciennes classes breadcrumb/title non utilisees dans le template. */
 
 .workflow-steps-grid {
   display: flex;
@@ -33,9 +12,9 @@
 }
 
 .step-pill {
-  border: 1px solid #d6e3b5;
-  background: #f9fcef;
-  color: #6b6b6b;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted-foreground);
   border-radius: 16px;
   padding: 6px 10px;
   font-size: 12px;
@@ -52,9 +31,9 @@ button.step-pill {
 }
 
 .step-pill.active {
-  background: #e8f4c6;
-  border-color: #bcd47b;
-  color: #3d5e14;
+  background: color-mix(in oklch, var(--primary) 10%, transparent);
+  border-color: var(--primary);
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -65,7 +44,7 @@ button.step-pill {
 .workflow-progress {
   width: 100%;
   height: 8px;
-  background: #f0f0f0;
+  background: var(--muted);
   border-radius: 20px;
   overflow: hidden;
   margin-bottom: 12px;
@@ -73,19 +52,20 @@ button.step-pill {
 
 .workflow-progress-bar {
   height: 100%;
-  background: #a2c84a;
+  background: var(--gradient);
   transition: width 0.2s ease;
 }
 
 .question-card {
-  border: 1px solid #dfe8c5;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 14px;
-  background: #fefef8;
+  padding: 16px;
+  background: var(--card);
+  box-shadow: 0 10px 30px color-mix(in oklch, var(--primary) 6%, transparent);
 }
 
 .question-card.completed {
-  border-color: #c7dd8f;
+  border-color: var(--primary);
 }
 
 .question-card-head {
@@ -102,14 +82,15 @@ button.step-pill {
 
 .question-card-head p {
   margin: 0;
-  color: #5f7f93;
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
 }
 
 .check-icon {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #e2e2e2;
+  background: var(--muted);
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -119,29 +100,168 @@ button.step-pill {
 }
 
 .check-icon.active {
-  background: #a7cc55;
+  background: var(--primary);
 }
 
 .resume-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .resume-card {
-  background: #fff;
-  border: 1px solid #dde7c2;
-  border-radius: 10px;
-  padding: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 6px 18px color-mix(in oklch, var(--primary) 5%, transparent);
 }
 
 .resume-card h5 {
   margin-top: 0;
-  margin-bottom: 8px;
-  color: #4f6b1b;
+  margin-bottom: 2px;
+  color: var(--primary);
+  font-size: 1rem;
 }
 
-.resume-card p {
-  margin: 0 0 4px 0;
+.resume-card-wide {
+  grid-column: span 2;
+}
+
+.resume-item {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed color-mix(in oklch, var(--primary) 16%, var(--border));
+}
+
+.resume-item span {
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+
+.resume-item strong {
+  font-size: 0.9rem;
+  text-align: right;
+  color: var(--foreground);
+}
+
+.resume-group {
+  display: grid;
+  gap: 6px;
+}
+
+.resume-group-title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--muted-foreground);
+}
+
+.resume-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.resume-chip {
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: color-mix(in oklch, var(--muted) 78%, white);
+  color: var(--muted-foreground);
+}
+
+.resume-chip.active {
+  background: color-mix(in oklch, var(--primary) 16%, white);
+  border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+  color: color-mix(in oklch, var(--primary) 88%, black);
+}
+
+.workflow-actions {
+  margin-top: 14px;
+}
+
+.workflow-alert {
+  margin-top: 12px;
+}
+
+.dossier-list-card {
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.dossier-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dossier-list-head h3 {
+  margin: 0;
+}
+
+.dossier-list-head p {
+  margin: 4px 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.84rem;
+}
+
+.dossiers-table {
+  min-width: 860px;
+}
+
+.action-header {
+  width: 118px;
+  text-align: center;
+  color: var(--primary);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.dossier-loading {
+  padding: 0 1.5rem 1rem;
+}
+
+@media (max-width: 960px) {
+  .resume-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-card-wide {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .question-card {
+    padding: 12px;
+  }
+
+  .resume-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .resume-item strong {
+    text-align: left;
+  }
+
+  .dossier-list-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 

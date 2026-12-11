@@ -9,11 +9,12 @@ import { SiloTypeProduit } from '../../model/SiloTypeProduit';
 import { SiloService } from '../../services/parametrage/silo.service';
 import { TypeProduitService } from '../../services/parametrage/type-produit.service';
 import { SiloTypeProduitService } from '../../services/parametrage/silo-type-produit.service';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-silo-type-produit',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, LucideDynamicIcon],
   templateUrl: './silo-type-produit.component.html',
   styleUrl: './silo-type-produit.component.css'
 })

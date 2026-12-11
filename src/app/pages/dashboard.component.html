@@ -1,0 +1,74 @@
+<app-shell section="Tableau de bord">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Mercredi 18 novembre</p>
+      <h1 class="page-title">Bonjour, {{firstName}}</h1>
+      <p class="page-subtitle">Voici ce qui se passe dans votre équipe aujourd’hui.</p>
+    </div>
+    <a class="btn" routerLink="/employes"><svg lucideIcon="plus" size="18"></svg>Ajouter un employé</a>
+  </div>
+
+  <section class="stats-grid" aria-label="Indicateurs clés">
+    @for (stat of stats; track stat.label; let first = $first) {
+      <article class="card stat-card" [class.gradient]="first">
+        <div class="stat-top"><span>{{stat.label}}</span><span class="stat-icon"><svg [lucideIcon]="stat.icon" size="17"></svg></span></div>
+        <p class="stat-value">{{stat.value}}</p>
+        <p class="stat-detail"><svg lucideIcon="trending-up" size="13"></svg>{{stat.delta}}</p>
+      </article>
+    }
+  </section>
+
+  <section class="content-grid">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Votre équipe</h2>
+          <p class="tiny muted mt-03">Retrouvez rapidement un collaborateur.</p>
+        </div>
+        <a routerLink="/employes" class="eyebrow">Voir tout</a>
+      </div>
+      <div class="section-search-wrap">
+        <label class="search-box"><svg lucideIcon="search" size="17"></svg><span class="sr-only">Rechercher un employé</span>
+          <input [(ngModel)]="query" placeholder="Rechercher un employé…">
+        </label>
+      </div>
+      <div class="table-wrap table-wrap-compact">
+        <table class="table-min-560">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Département</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (employee of visibleEmployees.slice(0, 6); track employee.id) {
+              <tr>
+                <td><a class="person" [routerLink]="['/employes', employee.id]"><span class="avatar avatar-secondary">{{getInitials(employee.name)}}</span><span><strong>{{employee.name}}</strong><span class="person-sub">{{employee.role}}</span></span></a></td>
+                <td class="muted">{{employee.department}}</td>
+                <td><span class="badge" [class.badge-success]="employee.status === 'Actif'" [class.badge-warning]="employee.status === 'En congé'" [class.badge-secondary]="employee.status === 'Télétravail'">{{employee.status}}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (visibleEmployees.length === 0) {
+          <div class="empty-state"><p>Aucun employé ne correspond à cette recherche.</p></div>
+        }
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <h2 class="card-title">Répartition par département</h2>
+      <p class="tiny muted mt-03">Effectif de votre espace de travail</p>
+      <div class="department-list mt-15">
+        @for (department of departments; track department.name) {
+          <div>
+            <div class="department-line"><span>{{department.name}}</span><strong>{{department.count}}</strong></div>
+            <div class="meter"><span [style.width.%]="(department.count / maxDepartmentCount) * 100"></span></div>
+          </div>
+        }
+      </div>
+      <div class="info-panel"><strong class="small">Prochaine échéance</strong><p>Les entretiens annuels sont à planifier avant le 18 décembre.</p></div>
+    </div>
+  </section>
+</app-shell>

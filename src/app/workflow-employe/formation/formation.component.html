@@ -1,42 +1,53 @@
-<div class="row">
-  <div class="col-md-12">
-    <div class="form-group">
-      <label for="formation-cv">CV (lien ou reference)</label>
-      <input id="formation-cv" class="form-control" type="text" name="formationCv" [(ngModel)]="data.cv" />
+<div class="workflow-subform">
+  <div class="product-form-grid workflow-product-form-grid">
+    <div class="cv-upload-card" [class.has-file]="!!data.cv">
+      <label class="field cv-upload-label" for="formation-cv">CV (piece jointe)
+        <p class="cv-upload-help">Formats acceptes: PDF, DOC, DOCX</p>
+        <input
+          #cvInput
+          id="formation-cv"
+          class="input"
+          type="file"
+          name="formationCv"
+          accept=".pdf,.doc,.docx"
+          (change)="onCvSelected($event)" />
+      </label>
+
+      <div class="cv-attachment" *ngIf="data.cv; else cvEmptyState">
+        <span class="cv-pill">Piece jointe</span>
+        <span class="cv-name" [title]="data.cv">{{ data.cv }}</span>
+        <button type="button" class="btn btn-outline cv-remove-btn" (click)="removeCv(cvInput)">Retirer</button>
+      </div>
+
+      <ng-template #cvEmptyState>
+        <div class="cv-empty">Aucun fichier selectionne</div>
+      </ng-template>
     </div>
   </div>
 
-  <div class="col-md-12">
+  <div>
     <h5>Etude</h5>
   </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="etudeSecondaire" [(ngModel)]="data.etude.secondaire" /> secondaire
-    </label>
-  </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="etudeCgep" [(ngModel)]="data.etude.cgep" /> CGEP
-    </label>
-  </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="etudeUniversitaire" [(ngModel)]="data.etude.universitaire" /> Universitaire
+  <div class="workflow-link-grid" role="radiogroup" aria-label="Etude">
+    <label
+      class="workflow-link-option etude-color-1"
+      [class.active]="data.etude?.id === etude.id"
+      *ngFor="let etude of etudes; trackBy: trackById">
+      <input type="radio" name="etudeOption" [value]="etude" [(ngModel)]="data.etude" />
+      <span>{{ etude.libelle }}</span>
     </label>
   </div>
 
-  <div class="col-md-12" style="margin-top: 10px;">
+  <div class="workflow-section-spacing">
     <h5>Diplome</h5>
   </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="diplomeBac" [(ngModel)]="data.diplome.bac" /> bac
-    </label>
-  </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="diplomeDess" [(ngModel)]="data.diplome.dess" /> DESS
+  <div class="workflow-link-grid" role="radiogroup" aria-label="Diplome">
+    <label
+      class="workflow-link-option diplome-color-1"
+      [class.active]="data.diplome?.id === diplome.id"
+      *ngFor="let diplome of diplomes; trackBy: trackById">
+      <input type="radio" name="diplomeOption" [value]="diplome" [(ngModel)]="data.diplome" />
+      <span>{{ diplome.libelle }}</span>
     </label>
   </div>
 </div>
-

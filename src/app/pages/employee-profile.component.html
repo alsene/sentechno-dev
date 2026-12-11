@@ -1,0 +1,144 @@
+<app-shell [section]="employee() ? 'Employés / ' + employee()!.name : 'Fiche employé'">
+  @if (!employee()) {
+    <div class="card empty-state min-h-60vh grid-center"><svg lucideIcon="user-round-x" size="44"></svg><h1 class="page-title">Fiche introuvable</h1><p>Cet employé n’existe pas dans les données de démonstration.</p><a class="btn mt-15" routerLink="/employes"><svg lucideIcon="arrow-left" size="18"></svg>Retour aux employés</a></div>
+  }
+  @else {
+    @let person = employee()!;
+    <a class="btn btn-ghost btn-sm mb-1" routerLink="/employes"><svg lucideIcon="arrow-left" size="17"></svg>Retour à la liste</a>
+    <section class="card">
+      <div class="profile-cover"></div>
+      <div class="profile-body">
+        <div class="profile-main">
+          <div class="profile-identity"><span class="profile-avatar">{{getInitials(person.name)}}</span>
+            <div class="profile-name">
+              <div class="row-inline-wrap"><h1>{{person.name}}</h1><span class="badge" [class.badge-success]="person.status === 'Actif'" [class.badge-warning]="person.status === 'En congé'" [class.badge-secondary]="person.status === 'Télétravail'">{{person.status}}</span></div>
+              <p>{{person.role}} · {{person.department}}</p>
+            </div>
+          </div>
+          <button class="btn btn-outline" (click)="openEdit()"><svg lucideIcon="pencil" size="17"></svg>Modifier le profil</button>
+        </div>
+        <div class="contact-row">
+          <a [href]="'mailto:' + person.email"><svg lucideIcon="mail" size="16"></svg>{{person.email}}</a>
+          <a [href]="'tel:' + person.phone"><svg lucideIcon="phone" size="16"></svg>{{person.phone}}</a>
+          <span><svg lucideIcon="map-pin" size="16"></svg>{{person.location}}</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="content-grid mt-15">
+      <div class="stack">
+        <section class="card card-pad">
+          <div class="section-heading">
+            <h2 class="card-title">Informations professionnelles</h2>
+            <p>Poste, contrat et rattachement hiérarchique</p>
+          </div>
+          <div class="info-grid">
+            <div class="info-item"><span><svg lucideIcon="briefcase-business" size="17"></svg></span>
+              <div><p>Poste</p><strong>{{person.role}}</strong></div>
+            </div>
+            <div class="info-item"><span><svg lucideIcon="building-2" size="17"></svg></span>
+              <div><p>Département</p><strong>{{person.department}}</strong></div>
+            </div>
+            <div class="info-item"><span><svg lucideIcon="user-round" size="17"></svg></span>
+              <div><p>Responsable</p><strong>{{person.manager}}</strong></div>
+            </div>
+            <div class="info-item"><span><svg lucideIcon="calendar-days" size="17"></svg></span>
+              <div><p>Date d’embauche</p><strong>{{person.startDate}}</strong></div>
+            </div>
+            <div class="info-item"><span><svg lucideIcon="file-text" size="17"></svg></span>
+              <div><p>Contrat</p><strong>{{person.contract}}</strong></div>
+            </div>
+            <div class="info-item"><span><svg lucideIcon="map-pin" size="17"></svg></span>
+              <div><p>Lieu de travail</p><strong>{{person.location}}</strong></div>
+            </div>
+          </div>
+        </section>
+        <section class="card card-pad">
+          <div class="section-heading row-between">
+            <div>
+              <h2 class="card-title">Activité récente</h2>
+              <p>Les derniers événements de la fiche</p>
+            </div>
+            <svg lucideIcon="clock-3" size="20"></svg>
+          </div><ol class="timeline">
+          @for (event of events; track event.title) {
+          <li><span class="timeline-dot"></span>
+            <div class="timeline-content">
+              <div><strong class="small">{{event.title}}</strong><span class="tiny muted">{{event.date}}</span></div>
+              <p>{{event.text}}</p>
+            </div>
+          </li>
+          }
+        </ol>
+        </section>
+      </div>
+      <aside class="stack">
+        <section class="card gradient leave-balance">
+          <div class="row-between">
+            <h2 class="card-title">Solde de congés</h2>
+            <svg lucideIcon="calendar-days" size="20"></svg>
+          </div>
+          <div class="leave-number">{{person.leaveBalance}} <span class="small">jours disponibles</span></div>
+          <div class="meter mt-1 meter-soft"><span [style.width.%]="person.leaveBalance / 25 * 100"></span></div>
+          <p class="tiny mt-07">25 jours attribués pour l’année 2026</p>
+          <a class="btn btn-secondary w-full mt-15" routerLink="/conges">Voir les demandes</a>
+        </section>
+        <section class="card card-pad">
+          <h2 class="card-title">Documents</h2>
+          <p class="tiny muted mt-03">Documents administratifs récents</p>
+          @for (document of documents; track document) {
+            <div class="document-row"><span><svg lucideIcon="file-text" size="17"></svg></span>
+              <div><p>{{document}}</p><small>PDF · Document interne</small></div>
+            </div>
+          }
+        </section>
+      </aside>
+    </div>
+
+    @if (dialogOpen) {
+      <div class="modal-backdrop" (click)="dialogOpen = false" (keydown.escape)="dialogOpen = false" tabindex="-1">
+        <div class="modal modal-wide" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+          <div class="modal-header">
+            <h2 id="edit-title">Modifier le profil</h2>
+            <p>Mettez à jour les informations de {{person.name}}.</p>
+          </div>
+          <form class="form-grid" (ngSubmit)="save()">
+            <label class="field">Nom complet
+              <input class="input" name="name" [(ngModel)]="editModel.name" required>
+            </label>
+            <label class="field">Poste
+              <input class="input" name="role" [(ngModel)]="editModel.role" required>
+            </label>
+            <label class="field span-2">E-mail
+              <input class="input" name="email" type="email" [(ngModel)]="editModel.email" required>
+            </label>
+            <label class="field">Téléphone
+              <input class="input" name="phone" [(ngModel)]="editModel.phone">
+            </label>
+            <label class="field">Ville
+              <input class="input" name="location" [(ngModel)]="editModel.location">
+            </label>
+            <label class="field">Département
+              <select class="select" name="department" [(ngModel)]="editModel.department">
+                @for (department of departments; track department) {
+                  <option [value]="department">{{department}}</option>
+                }
+              </select>
+            </label>
+            <label class="field">Statut
+              <select class="select" name="status" [(ngModel)]="editModel.status">
+                <option>Actif</option>
+                <option>En congé</option>
+                <option>Télétravail</option>
+              </select>
+            </label>
+            <div class="form-actions span-2">
+              <button class="btn btn-outline" type="button" (click)="dialogOpen = false">Annuler</button>
+              <button class="btn" type="submit"><svg lucideIcon="circle-check-big" size="17"></svg>Enregistrer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    }
+  }
+</app-shell>

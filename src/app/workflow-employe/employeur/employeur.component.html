@@ -1,21 +1,60 @@
-<div class="row">
-  <div class="col-md-6">
-    <div class="form-group">
-      <label for="employeur-nom">Nom</label>
-      <input id="employeur-nom" class="form-control" type="text" name="employeurNom" [(ngModel)]="data.nom" />
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="form-group">
-      <label for="employeur-telephone">Telephone</label>
-      <input id="employeur-telephone" class="form-control" type="text" name="employeurTelephone" [(ngModel)]="data.telephone" />
-    </div>
-  </div>
-  <div class="col-md-12">
-    <div class="form-group">
-      <label for="employeur-adresse">Adresse</label>
-      <input id="employeur-adresse" class="form-control" type="text" name="employeurAdresse" [(ngModel)]="data.adresse" />
-    </div>
-  </div>
+<div class="employeur-select-zone">
+  <label class="field" for="employeur-selection">
+    <span>Employeur</span>
+    <select
+      id="employeur-selection"
+      class="select"
+      name="employeurSelection"
+      [ngModel]="data.id"
+      (ngModelChange)="onEmployeurSelectedById($event)"
+      [disabled]="isLoading">
+      <option [ngValue]="null">{{ isLoading ? 'Chargement...' : 'Selectionner un employeur' }}</option>
+      <option *ngFor="let employeur of employeurs; trackBy: trackById" [ngValue]="employeur.id">
+        {{ employeur.nom }}{{ employeur.email ? ' - ' + employeur.email : '' }}
+      </option>
+    </select>
+  </label>
+
+  <button
+    *ngIf="loadError"
+    type="button"
+    class="btn btn-outline employeur-reload-btn"
+    (click)="loadEmployeurs()">
+    Recharger
+  </button>
+</div>
+
+<div class="alert alert-danger employeur-load-error" *ngIf="loadError">
+  {{ loadError }}
+</div>
+
+<div class="product-form-grid employeur-details-grid">
+  <label class="field" for="employeur-nom">Nom
+    <input id="employeur-nom" class="input" type="text" name="employeurNom" [value]="data.nom" readonly />
+  </label>
+  <label class="field" for="employeur-email">Email
+    <input id="employeur-email" class="input" type="email" name="employeurEmail" [value]="data.email" readonly />
+  </label>
+  <label class="field" for="employeur-telephone">Telephone
+    <input id="employeur-telephone" class="input" type="text" name="employeurTelephone" [value]="data.telephone" readonly />
+  </label>
+  <label class="field" for="employeur-numero">Numero
+    <input id="employeur-numero" class="input" type="text" name="employeurNumero" [value]="data.numero" readonly />
+  </label>
+  <label class="field" for="employeur-rue">Rue
+    <input id="employeur-rue" class="input" type="text" name="employeurRue" [value]="data.rue" readonly />
+  </label>
+  <label class="field" for="employeur-ville">Ville
+    <input id="employeur-ville" class="input" type="text" name="employeurVille" [value]="data.ville" readonly />
+  </label>
+  <label class="field" for="employeur-province">Province
+    <input id="employeur-province" class="input" type="text" name="employeurProvince" [value]="data.province" readonly />
+  </label>
+  <label class="field" for="employeur-pays">Pays
+    <input id="employeur-pays" class="input" type="text" name="employeurPays" [value]="data.pays" readonly />
+  </label>
+  <label class="field" for="employeur-codePostale">Code postale
+    <input id="employeur-codePostale" class="input" type="text" name="employeurCodePostale" [value]="data.codePostale" readonly />
+  </label>
 </div>
 

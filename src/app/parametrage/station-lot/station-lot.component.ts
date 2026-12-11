@@ -9,11 +9,12 @@ import { StationLot } from '../../model/StationLot';
 import { StationService } from '../../services/parametrage/station.service';
 import { LotService } from '../../services/parametrage/lot.service';
 import { StationLotService } from '../../services/parametrage/station-lot.service';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-station-lot',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, LucideDynamicIcon],
   templateUrl: './station-lot.component.html',
   styleUrl: './station-lot.component.css'
 })

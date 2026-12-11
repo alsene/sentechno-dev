@@ -1,0 +1,12 @@
+/* Ajustements locaux, styles principaux mutualises dans src/styles.css */
+
+@media (max-width: 1100px) {
+  .profile-form-grid {
+	grid-template-columns: 1fr;
+  }
+
+  .actions-cell {
+	flex-direction: column;
+  }
+}
+

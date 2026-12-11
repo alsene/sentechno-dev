@@ -1,0 +1,118 @@
+<app-shell section="Employeurs">
+  <section class="page-heading">
+	<div>
+	  <p class="eyebrow">Administration</p>
+	  <h1 class="page-title">Gestion des employeurs</h1>
+	  <p class="page-subtitle">Creez et maintenez la liste des employeurs.</p>
+	</div>
+  </section>
+  <div class="cadre-cover"></div>
+  <section class="card card-pad">
+	<div class="legacy-kicker">Informations employeur</div>
+
+	<form class="product-form-grid">
+	  <label class="field" for="employeur-nom">
+		Nom
+		<input id="employeur-nom" name="employeurNom" type="text" class="input" [(ngModel)]="employeur.nom" placeholder="Saisir le nom" />
+	  </label>
+	  <label class="field" for="employeur-email">
+		Email
+		<input id="employeur-email" name="employeurEmail" type="email" class="input" [(ngModel)]="employeur.email" placeholder="Saisir l email" />
+	  </label>
+	  <label class="field" for="employeur-telephone">
+		Telephone
+		<input id="employeur-telephone" name="employeurTelephone" type="text" class="input" [(ngModel)]="employeur.telephone" placeholder="Saisir le telephone" />
+	  </label>
+	  <label class="field" for="employeur-numero">
+		Numero
+		<input id="employeur-numero" name="employeurNumero" type="text" class="input" [(ngModel)]="employeur.numero" placeholder="Saisir le numero" />
+	  </label>
+	  <label class="field" for="employeur-rue">
+		Rue
+		<input id="employeur-rue" name="employeurRue" type="text" class="input" [(ngModel)]="employeur.rue" placeholder="Saisir la rue" />
+	  </label>
+	  <label class="field" for="employeur-ville">
+		Ville
+		<input id="employeur-ville" name="employeurVille" type="text" class="input" [(ngModel)]="employeur.ville" placeholder="Saisir la ville" />
+	  </label>
+	  <label class="field" for="employeur-province">
+		Province
+		<input id="employeur-province" name="employeurProvince" type="text" class="input" [(ngModel)]="employeur.province" placeholder="Saisir la province" />
+	  </label>
+	  <label class="field" for="employeur-pays">
+		Pays
+		<input id="employeur-pays" name="employeurPays" type="text" class="input" [(ngModel)]="employeur.pays" placeholder="Saisir le pays" />
+	  </label>
+	  <label class="field" for="employeur-codePostale">
+		Code postale
+		<input id="employeur-codePostale" name="employeurCodePostale" type="text" class="input" [(ngModel)]="employeur.codePostale" placeholder="Saisir le code postale" />
+	  </label>
+	</form>
+
+	<div class="form-actions">
+	  <button *ngIf="!isEditing" (click)="enregistrerEmployeur()" type="button" class="btn">Enregistrer</button>
+	  <button *ngIf="isEditing" (click)="enregistrerEmployeur()" type="button" class="btn">Modifier</button>
+	  <button *ngIf="isEditing" (click)="cancelEdit()" type="button" class="btn btn-outline">Annuler</button>
+	</div>
+  </section>
+  <div class="cadre-list-cover"></div>
+  <section class="card">
+	<div class="card-header">
+	  <h2 class="card-title">Liste des employeurs</h2>
+	</div>
+
+	<div class="table-wrap" *ngIf="employeurs.length > 0; else noEmployeurs">
+	  <table>
+		<thead>
+		  <tr>
+			<th>Nom</th>
+			<th>Email</th>
+			<th>Telephone</th>
+			<th>Numero</th>
+			<th>Rue</th>
+			<th>Ville</th>
+			<th>Province</th>
+			<th>Pays</th>
+			<th>Code postale</th>
+			<th>Actions</th>
+		  </tr>
+		</thead>
+		<tbody>
+		  <tr *ngFor="let item of paginatedEmployeurs; trackBy: trackById">
+			<td>{{ item.nom }}</td>
+			<td>{{ item.email }}</td>
+			<td>{{ item.telephone }}</td>
+			<td>{{ item.numero }}</td>
+			<td>{{ item.rue }}</td>
+			<td>{{ item.ville }}</td>
+			<td>{{ item.province }}</td>
+			<td>{{ item.pays }}</td>
+			<td>{{ item.codePostale }}</td>
+			<td class="actions-cell">
+			  <button (click)="editEmployeur(item)" class="btn btn-sm btn-outline action-icon-btn" type="button" [attr.aria-label]="'Modifier employeur ' + item.nom" title="Modifier">
+				<svg lucideIcon="pencil" size="16"></svg>
+			  </button>
+			  <button (click)="supprimerEmployeur(item.id)" class="btn btn-sm btn-danger action-icon-btn" type="button" [attr.aria-label]="'Supprimer employeur ' + item.nom" title="Supprimer">
+				<svg lucideIcon="trash-2" size="16"></svg>
+			  </button>
+			</td>
+		  </tr>
+		</tbody>
+	  </table>
+	</div>
+
+	<nav class="pagination-nav" aria-label="Pagination" *ngIf="employeurs.length > pageSize">
+	  <ul class="pagination">
+		<li class="page-item" [class.disabled]="currentPage === 1"><a class="page-link" href="#" (click)="goToPage(currentPage - 1); $event.preventDefault()">‹</a></li>
+		<li class="page-item" *ngFor="let page of pages; trackBy: trackByPage" [class.active]="page === currentPage"><a class="page-link" href="#" (click)="goToPage(page); $event.preventDefault()">{{ page }}</a></li>
+		<li class="page-item" [class.disabled]="currentPage === totalPages"><a class="page-link" href="#" (click)="goToPage(currentPage + 1); $event.preventDefault()">›</a></li>
+	  </ul>
+	</nav>
+
+	<ng-template #noEmployeurs>
+	  <div class="empty-state" *ngIf="!isEditing">
+		<p>Aucun employeur enregistre.</p>
+	  </div>
+	</ng-template>
+  </section>
+</app-shell>

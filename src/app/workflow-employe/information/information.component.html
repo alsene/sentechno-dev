@@ -1,49 +1,45 @@
-<div class="row">
-  <div class="col-md-12">
+<div class="workflow-subform">
+  <div>
     <h5>Status</h5>
   </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="statusResidant" [(ngModel)]="data.status.residant" /> residant
+  <div class="workflow-link-grid" role="radiogroup" aria-label="Status">
+    <label class="workflow-link-option status-color-1" [class.active]="statusSelection === 'residant'">
+      <input type="radio" name="statusOption" [value]="'residant'" [(ngModel)]="statusSelection" />
+      <span>residant</span>
     </label>
-  </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="statusEtudiant" [(ngModel)]="data.status.etudiant" /> etudiant
+    <label class="workflow-link-option status-color-2" [class.active]="statusSelection === 'etudiant'">
+      <input type="radio" name="statusOption" [value]="'etudiant'" [(ngModel)]="statusSelection" />
+      <span>etudiant</span>
     </label>
-  </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="statusVisiteur" [(ngModel)]="data.status.visiteur" /> visiteur
+    <label class="workflow-link-option status-color-3" [class.active]="statusSelection === 'visiteur'">
+      <input type="radio" name="statusOption" [value]="'visiteur'" [(ngModel)]="statusSelection" />
+      <span>visiteur</span>
     </label>
-  </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="statusTravailleur" [(ngModel)]="data.status.travailleur" /> travailleur
+    <label class="workflow-link-option status-color-4" [class.active]="statusSelection === 'travailleur'">
+      <input type="radio" name="statusOption" [value]="'travailleur'" [(ngModel)]="statusSelection" />
+      <span>travailleur</span>
     </label>
-  </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="statusCitoyen" [(ngModel)]="data.status.citoyen" /> citoyen
+    <label class="workflow-link-option status-color-5" [class.active]="statusSelection === 'citoyen'">
+      <input type="radio" name="statusOption" [value]="'citoyen'" [(ngModel)]="statusSelection" />
+      <span>citoyen</span>
     </label>
   </div>
 
-  <div class="col-md-12" style="margin-top: 10px;">
+  <div class="mt-03">
     <h5>Piece</h5>
   </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="piecePassport" [(ngModel)]="data.piece.passport" /> passport
+  <div class="workflow-link-grid" role="radiogroup" aria-label="Piece">
+    <label class="workflow-link-option piece-color-1" [class.active]="pieceSelection === 'passport'">
+      <input type="radio" name="pieceOption" [value]="'passport'" [(ngModel)]="pieceSelection" />
+      <span>passport</span>
     </label>
-  </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="pieceCarteResident" [(ngModel)]="data.piece.carteResident" /> carteResident
+    <label class="workflow-link-option piece-color-2" [class.active]="pieceSelection === 'carteResident'">
+      <input type="radio" name="pieceOption" [value]="'carteResident'" [(ngModel)]="pieceSelection" />
+      <span>carte résident</span>
     </label>
-  </div>
-  <div class="col-md-4">
-    <label class="checkbox-inline">
-      <input type="checkbox" name="piecePermisTravaille" [(ngModel)]="data.piece.permisTravaille" /> permisTravaille
+    <label class="workflow-link-option piece-color-3" [class.active]="pieceSelection === 'permisTravail'">
+      <input type="radio" name="pieceOption" [value]="'permisTravail'" [(ngModel)]="pieceSelection" />
+      <span>permis travail</span>
     </label>
   </div>
 </div>

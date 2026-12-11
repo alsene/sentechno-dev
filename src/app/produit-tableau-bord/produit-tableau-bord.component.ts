@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ProduitService } from '../services/produit/produit.service';
+import { AppShellComponent } from '../components/app-shell.component';
 
 @Component({
   selector: 'app-produit-tableau-bord',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, AppShellComponent],
   templateUrl: './produit-tableau-bord.component.html',
   styleUrl: './produit-tableau-bord.component.css'
 })

@@ -1,0 +1,60 @@
+<section class="card card-pad">
+  <div class="legacy-kicker">Gestion des etudes</div>
+
+  <form class="product-form-grid">
+	<label class="field" for="etude-libelle">
+	  Libelle
+	  <input
+		id="etude-libelle"
+		name="etudeLibelle"
+		type="text"
+		class="input"
+		placeholder="Saisir le libelle"
+		[(ngModel)]="etude.libelle"
+	  >
+	</label>
+
+	<div class="form-actions etude-actions">
+	  <button type="button" class="btn" (click)="enregistrerEtude()">
+		{{ isEditing ? 'Modifier' : 'Enregistrer' }}
+	  </button>
+	  <button *ngIf="isEditing" type="button" class="btn btn-outline" (click)="cancelEdit()">Annuler</button>
+	</div>
+  </form>
+
+  <div class="table-wrap" *ngIf="etudes.length > 0; else noEtudes">
+	<table>
+	  <thead>
+		<tr>
+		  <th>Libelle</th>
+		  <th>Actions</th>
+		</tr>
+	  </thead>
+	  <tbody>
+		<tr *ngFor="let item of paginatedEtudes; trackBy: trackById">
+		  <td>{{ item.libelle }}</td>
+		  <td class="actions-cell">
+			<button (click)="editEtude(item)" class="btn btn-sm btn-outline action-icon-btn" type="button" [attr.aria-label]="'Editer etude ' + item.libelle" title="Editer">
+			  <svg lucideIcon="pencil" size="16"></svg>
+			</button>
+			<button (click)="supprimerEtude(item)" class="btn btn-sm btn-danger action-icon-btn" type="button" [attr.aria-label]="'Supprimer etude ' + item.libelle" title="Supprimer">
+			  <svg lucideIcon="trash-2" size="16"></svg>
+			</button>
+		  </td>
+		</tr>
+	  </tbody>
+	</table>
+
+	<nav class="pagination-nav" aria-label="Pagination" *ngIf="etudes.length > pageSize">
+	  <ul class="pagination">
+		<li class="page-item" [class.disabled]="currentPage === 1"><a class="page-link" href="#" (click)="goToPage(currentPage - 1); $event.preventDefault()">‹</a></li>
+		<li class="page-item" *ngFor="let page of pages; trackBy: trackByPage" [class.active]="page === currentPage"><a class="page-link" href="#" (click)="goToPage(page); $event.preventDefault()">{{ page }}</a></li>
+		<li class="page-item" [class.disabled]="currentPage === totalPages"><a class="page-link" href="#" (click)="goToPage(currentPage + 1); $event.preventDefault()">›</a></li>
+	  </ul>
+	</nav>
+  </div>
+
+  <ng-template #noEtudes>
+	<div class="empty-state"><p>Aucune etude enregistree.</p></div>
+  </ng-template>
+</section>

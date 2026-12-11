@@ -5,11 +5,12 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { TypeProduit } from '../../model/TypeProduit';
 import { TypeProduitService } from '../../services/parametrage/type-produit.service';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-type-produit',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, LucideDynamicIcon],
   templateUrl: './type-produit.component.html',
   styleUrl: './type-produit.component.css'
 })

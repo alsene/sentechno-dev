@@ -1,0 +1,85 @@
+<app-shell section="Départements">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Organisation</p>
+      <h1 class="page-title">Départements</h1>
+      <p class="page-subtitle">Visualisez la structure de votre entreprise et la composition des équipes.</p>
+    </div>
+    <button class="btn" (click)="dialogOpen = true"><svg lucideIcon="plus" size="18"></svg>Nouveau département</button>
+  </div>
+  <section class="stats-grid" aria-label="Résumé des départements">
+    @for (stat of stats; track stat.label; let first = $first) {
+      <article class="card stat-card" [class.gradient]="first">
+        <div class="stat-top"><span>{{stat.label}}</span><svg [lucideIcon]="stat.icon" size="20"></svg></div>
+        <p class="stat-value">{{stat.value}}</p>
+        <p class="stat-detail">{{stat.detail}}</p>
+      </article>
+    }
+  </section>
+  <label class="search-box search-box-prominent"><svg lucideIcon="search" size="18"></svg><span class="sr-only">Rechercher un département</span>
+    <input [(ngModel)]="query" placeholder="Rechercher un département ou un responsable…">
+  </label>
+  <section class="department-grid" aria-label="Liste des départements">
+    @for (department of visibleDepartments; track department.name) {
+      <article class="card department-card">
+        <div class="row-between"><span class="department-icon"><svg lucideIcon="building-2" size="21"></svg></span><span class="badge badge-muted">{{department.members.length}} membre{{department.members.length > 1 ? 's' : ''}}</span></div>
+        <h2>{{department.name}}</h2>
+        <p>{{department.description}}</p>
+        <div class="department-manager"><span class="avatar avatar-secondary">{{getInitials(department.manager)}}</span>
+          <div><p class="tiny muted">Responsable</p><strong class="small">{{department.manager}}</strong></div>
+        </div>
+        <div class="department-footer"><span class="tiny muted department-remote"><svg lucideIcon="laptop" size="14"></svg>{{department.remote}} en télétravail</span><button class="btn btn-ghost btn-sm" (click)="selected = department.name">Voir l’équipe<svg lucideIcon="arrow-up-right" size="15"></svg></button>
+        </div>
+      </article>
+    }
+  </section>
+  @if (visibleDepartments.length === 0) {
+    <div class="card empty-state"><svg lucideIcon="building-2" size="32"></svg><strong>Aucun département trouvé</strong></div>
+  }
+
+  @if (dialogOpen) {
+    <div class="modal-backdrop" (click)="dialogOpen = false" (keydown.escape)="dialogOpen = false" tabindex="-1">
+      <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="department-title">
+        <div class="modal-header">
+          <h2 id="department-title">Nouveau département</h2>
+          <p>Ajoutez une équipe à votre organisation.</p>
+        </div>
+        <form class="auth-form" (ngSubmit)="addDepartment()">
+          <label class="field">Nom du département
+            <input class="input" name="name" [(ngModel)]="newDepartment.name" required placeholder="Ex. Juridique">
+          </label>
+          <label class="field">Responsable
+            <input class="input" name="manager" [(ngModel)]="newDepartment.manager" placeholder="Nom du responsable">
+          </label>
+          <label class="field">Description
+            <textarea class="textarea" name="description" [(ngModel)]="newDepartment.description" rows="3" placeholder="Missions principales de l’équipe…"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-outline" type="button" (click)="dialogOpen = false">Annuler</button>
+            <button class="btn" type="submit"><svg lucideIcon="plus" size="17"></svg>Créer le département</button>
+          </div>
+        </form>
+      </div>
+    </div>}
+  @if (selected !== null) {
+    <div class="modal-backdrop" (click)="selected = null" (keydown.escape)="selected = null" tabindex="-1">
+      <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="team-title">
+        @if (selectedDepartment; as department) {
+          <div class="modal-header">
+            <h2 id="team-title">Équipe {{department.name}}</h2>
+            <p>{{department.members.length}} collaborateur{{department.members.length > 1 ? 's' : ''}} · Responsable : {{department.manager}}</p>
+          </div>
+          <div class="stack stack-compact">
+            @for (member of department.members; track member.id) {
+              <div class="person person-card"><span class="avatar avatar-secondary">{{getInitials(member.name)}}</span><span><strong>{{member.name}}</strong><span class="person-sub">{{member.role}}</span></span><span class="tiny muted ml-auto">{{member.status}}</span>
+              </div>
+            }
+            @if (department.members.length === 0) {
+              <div class="empty-state"><svg lucideIcon="users" size="32"></svg><p>Aucun employé n’est encore rattaché à ce département.</p></div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</app-shell>

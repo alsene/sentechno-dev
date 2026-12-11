@@ -17,7 +17,7 @@ import { forkJoin } from 'rxjs';
 @Component({
   selector: 'app-produit-fulmine',
   standalone: true,
-  imports: [FormsModule, CommonModule, NgIf ],
+  imports: [FormsModule, CommonModule, NgIf],
   templateUrl: './produit-fulmine.component.html',
   styleUrl: './produit-fulmine.component.css',
   providers: [DatePipe]
@@ -122,7 +122,7 @@ export class ProduitFulmineComponent {
   }
   pageSizeConforme = 7;
   currentPageConforme = 1;
-  get totalPagesConforme(): number { 
+  get totalPagesConforme(): number {
     return this.produitService.totalPages(this.listeProduitsFulminer, this.pageSizeConforme);
   }
   get pagesConforme(): number[] {
@@ -154,7 +154,7 @@ export class ProduitFulmineComponent {
     this.updateProduct(false, this.listeProduitsFulminer);
   }
 
-  
+
   updateProduct(fulmine: boolean, listeProduits: Produit[]) {
     const produitsSelectionnes = listeProduits.filter((produit) => produit.selected);
 
@@ -225,6 +225,6 @@ export class ProduitFulmineComponent {
   trackByPage(_index: number, page: number): number {
     return page;
   }
-  
+
 }
 

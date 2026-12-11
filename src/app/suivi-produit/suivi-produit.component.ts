@@ -12,11 +12,12 @@ import { Silo } from "../model/Silo";
 import { TypeProduit } from "../model/TypeProduit";
 import { Utilisateur } from "../model/Utilisateur";
 import { CommentaireProduit } from "../model/CommentaireProduit";
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-suivi-produit',
   standalone: true,
-  imports: [FormsModule, CommonModule, NgIf ],
+  imports: [FormsModule, CommonModule, NgIf, LucideDynamicIcon ],
   templateUrl: './suivi-produit.component.html',
   styleUrl: './suivi-produit.component.css',
   providers: [DatePipe]

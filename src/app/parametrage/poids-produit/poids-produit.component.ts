@@ -5,11 +5,12 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { PoidsProduit } from '../../model/PoidsProduit';
 import { PoidsProduitService } from '../../services/parametrage/poids-produit.service';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-poids-produit',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, LucideDynamicIcon],
   templateUrl: './poids-produit.component.html',
   styleUrl: './poids-produit.component.css'
 })
