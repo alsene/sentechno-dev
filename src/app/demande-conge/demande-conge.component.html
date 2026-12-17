@@ -1,0 +1,210 @@
+<app-shell section="Demandes de congé">
+  <section class="page-heading">
+    <div>
+      <p class="eyebrow">Ressources humaines</p>
+      <h1 class="page-title">Demandes de congé</h1>
+      <p class="page-subtitle">Parcours guidé pour créer et suivre les demandes de congé des employés.</p>
+    </div>
+  </section>
+  <div class="cadre-cover"></div>
+  <section class="card card-pad workflow-page">
+    <div class="workflow-steps-grid">
+      <button
+        type="button"
+        class="step-pill"
+        *ngFor="let step of steps; let i = index"
+        [class.active]="i === currentStep"
+        [class.done]="isStepCompleted(i)"
+        [disabled]="!isStepAccessible(i)"
+        (click)="goToStep(i)">
+        {{ i + 1 }}. {{ step.label }}
+      </button>
+    </div>
+
+    <div class="workflow-progress">
+      <div class="workflow-progress-bar" [style.width.%]="completionPercent"></div>
+    </div>
+
+    <div class="question-card" [class.completed]="isCurrentStepValid()">
+      <div class="question-card-head">
+        <div>
+          <h4>{{ currentStepMeta.label }}</h4>
+          <p>{{ currentStepMeta.hint }}</p>
+        </div>
+        <span class="check-icon" [class.active]="isCurrentStepValid()">&#10003;</span>
+      </div>
+
+      <!-- Étape 1 : Employé -->
+      <div *ngIf="isCurrentStep('employe')" class="workflow-subform">
+        <div class="alert alert-danger" *ngIf="employesError">{{ employesError }}</div>
+
+        <label class="field" for="dc-employe">
+          <span>Employé</span>
+          <select
+            id="dc-employe"
+            name="dcEmploye"
+            class="select"
+            [(ngModel)]="demande.employe"
+            [compareWith]="compareEmployes"
+            [disabled]="isLoadingEmployes || isEditing">
+            <option [ngValue]="null">{{ isLoadingEmployes ? 'Chargement...' : 'Sélectionner un employé' }}</option>
+            <option *ngFor="let employe of employes" [ngValue]="employe">{{ employe.numero }} {{ employe.nom }} {{ employe.prenom }}</option>
+          </select>
+        </label>
+
+        <div class="profile-form-grid">
+          <label class="field" for="dc-numero">Nom
+            <input id="dc-numero" class="input" type="text" name="dcNumero" [value]="selectedEmploye?.numero ?? ''" readonly />
+          </label>
+          <label class="field" for="dc-nom">Nom
+            <input id="dc-nom" class="input" type="text" name="dcNom" [value]="selectedEmploye?.nom ?? ''" readonly />
+          </label>
+          <label class="field" for="dc-prenom">Prénom
+            <input id="dc-prenom" class="input" type="text" name="dcPrenom" [value]="selectedEmploye?.prenom ?? ''" readonly />
+          </label>
+          <label class="field" for="dc-telephone">Téléphone
+            <input id="dc-telephone" class="input" type="text" name="dcTelephone" [value]="selectedEmploye?.telephone ?? ''" readonly />
+          </label>
+          <label class="field" for="dc-email">Email
+            <input id="dc-email" class="input" type="email" name="dcEmail" [value]="selectedEmploye?.email ?? ''" readonly />
+          </label>
+          <label class="field" for="dc-role">Rôle
+            <input id="dc-role" class="input" type="text" name="dcRole" [value]="selectedEmploye?.role?.libelle ?? ''" readonly />
+          </label>
+          <label class="field" for="dc-departement">Département
+            <input id="dc-departement" class="input" type="text" name="dcDepartement" [value]="selectedEmploye?.departement?.libelle ?? ''" readonly />
+          </label>
+        </div>
+      </div>
+
+      <!-- Étape 2 : Demande -->
+      <div *ngIf="isCurrentStep('demande')" class="profile-form-grid">
+        <label class="field" for="dc-debut">Date de début
+          <input id="dc-debut" name="dcDebut" type="date" class="input" [(ngModel)]="demande.dateDebut" />
+        </label>
+        <label class="field" for="dc-fin">Date de fin
+          <input id="dc-fin" name="dcFin" type="date" class="input" [(ngModel)]="demande.dateFin" [min]="demande.dateDebut" />
+        </label>
+         <label class="field" for="dc-statut">Statut
+           <input *ngIf="!isEditing" id="dc-statut" class="input" type="text" name="dcStatut" [value]="normalizeStatus(demande.status)" readonly />
+           <select *ngIf="isEditing" id="dc-statut-edit" class="select" name="dcStatutEdit" [(ngModel)]="demande.status">
+             <option *ngFor="let s of statuts" [ngValue]="s">{{ s }}</option>
+           </select>
+         </label>
+        <label class="field span-2" for="dc-motif">Motif
+          <textarea id="dc-motif" name="dcMotif" class="textarea" rows="3" [(ngModel)]="demande.motif" placeholder="Saisir le motif"></textarea>
+        </label>
+      </div>
+
+      <!-- Étape 3 : Récapitulatif -->
+      <div *ngIf="isCurrentStep('recapitulatif')" class="resume-grid">
+        <article class="resume-card">
+          <h5>Employé</h5>
+          <p class="resume-item"><span>Nom</span><strong>{{ selectedEmploye?.nom || '-' }}</strong></p>
+          <p class="resume-item"><span>Prénom</span><strong>{{ selectedEmploye?.prenom || '-' }}</strong></p>
+          <p class="resume-item"><span>Téléphone</span><strong>{{ selectedEmploye?.telephone || '-' }}</strong></p>
+          <p class="resume-item"><span>Email</span><strong>{{ selectedEmploye?.email || '-' }}</strong></p>
+          <p class="resume-item"><span>Rôle</span><strong>{{ selectedEmploye?.role?.libelle || '-' }}</strong></p>
+          <p class="resume-item"><span>Département</span><strong>{{ selectedEmploye?.departement?.libelle || '-' }}</strong></p>
+        </article>
+
+        <article class="resume-card">
+          <h5>Demande</h5>
+          <p class="resume-item"><span>Date de début</span><strong>{{ demande.dateDebut || '-' }}</strong></p>
+          <p class="resume-item"><span>Date de fin</span><strong>{{ demande.dateFin || '-' }}</strong></p>
+          <p class="resume-item"><span>Motif</span><strong>{{ demande.motif || '-' }}</strong></p>
+           <p class="resume-item"><span>Statut</span><strong>{{ normalizeStatus(demande.status) || '-' }}</strong></p>
+        </article>
+      </div>
+
+      <div class="form-actions workflow-actions">
+        <button type="button" class="btn btn-outline" (click)="previousStep()" [disabled]="currentStep === 0">Précédent</button>
+        <button type="button" class="btn" *ngIf="currentStep < steps.length - 1" (click)="nextStep()" [disabled]="!isCurrentStepValid()">Suivant</button>
+        <button type="button" class="btn" *ngIf="currentStep === steps.length - 1" (click)="submit()" [disabled]="!isCurrentStepValid() || isSubmitting">
+          {{ isSubmitting ? 'Envoi...' : (isEditing ? 'Modifier' : 'Soumettre') }}
+        </button>
+        <button type="button" class="btn btn-outline" *ngIf="isEditing" (click)="cancelEdit()">Annuler</button>
+      </div>
+
+      <div class="alert alert-danger workflow-alert" *ngIf="submitError">{{ submitError }}</div>
+    </div>
+  </section>
+
+  <section class="card dossier-list-card">
+    <div class="card-header dossier-list-head">
+      <div>
+        <h3>Liste des demandes de congé</h3>
+        <p>Consultez les demandes enregistrées depuis le backend.</p>
+      </div>
+      <button type="button" class="btn btn-outline" (click)="loadDemandes()" [disabled]="isLoadingDemandes">Recharger</button>
+    </div>
+
+    <div class="table-wrap" *ngIf="!isLoadingDemandes && !demandesError">
+      <table class="table-min-760" *ngIf="demandes.length > 0; else noDemandes">
+        <thead>
+          <tr>
+            <th>Numéro</th>
+            <th>Employé</th>
+            <th>Début</th>
+            <th>Fin</th>
+            <th>Motif</th>
+            <th>Statut</th>
+            <th class="action-header">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of paginatedDemandes; trackBy: trackById">
+            <td><strong>{{ employeNumero(item.employe) }}</strong></td>
+            <td><strong>{{ employeLabel(item.employe) }}</strong></td>
+            <td class="muted">{{ item.dateDebut || '-' }}</td>
+            <td class="muted">{{ item.dateFin || '-' }}</td>
+            <td class="muted">{{ item.motif || '-' }}</td>
+            <td><span class="badge" [ngClass]="statusBadge(item.status)">{{ normalizeStatus(item.status) }}</span></td>
+            <td class="actions-cell">
+              <button
+                (click)="editDemande(item)"
+                class="btn btn-sm btn-outline action-icon-btn"
+                type="button"
+                [attr.aria-label]="'Modifier la demande ' + item.id"
+                title="Modifier">
+                <svg lucideIcon="pencil" size="16"></svg>
+              </button>
+              <button
+                (click)="supprimerDemande(item)"
+                class="btn btn-sm btn-danger action-icon-btn"
+                type="button"
+                [attr.aria-label]="'Supprimer la demande ' + item.id"
+                title="Supprimer">
+                <svg lucideIcon="trash-2" size="16"></svg>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #noDemandes>
+        <div class="empty-state">
+          <strong>Aucune demande de congé</strong>
+          <p>Créez une demande avec le workflow pour l afficher ici.</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <p class="muted dossier-loading" *ngIf="isLoadingDemandes">Chargement des demandes...</p>
+    <div class="alert alert-danger" *ngIf="demandesError">{{ demandesError }}</div>
+
+    <nav class="pagination-nav" aria-label="Pagination" *ngIf="demandes.length > pageSize">
+      <ul class="pagination">
+        <li class="page-item" [class.disabled]="currentPage === 1"><a class="page-link" href="#" (click)="goToPage(currentPage - 1); $event.preventDefault()">‹</a></li>
+        <li class="page-item" *ngFor="let page of pages; trackBy: trackByPage" [class.active]="page === currentPage"><a class="page-link" href="#" (click)="goToPage(page); $event.preventDefault()">{{ page }}</a></li>
+        <li class="page-item" [class.disabled]="currentPage === totalPages"><a class="page-link" href="#" (click)="goToPage(currentPage + 1); $event.preventDefault()">›</a></li>
+      </ul>
+    </nav>
+
+    <div class="table-footer" *ngIf="!isLoadingDemandes && !demandesError">
+      <span>{{ demandes.length }} demande{{ demandes.length > 1 ? 's' : '' }} affichée{{ demandes.length > 1 ? 's' : '' }}</span>
+      <span>Données backend</span>
+    </div>
+  </section>
+</app-shell>
+

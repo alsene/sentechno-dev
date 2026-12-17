@@ -4,7 +4,6 @@ import { Adresse } from "./Adresse";
 import { Role } from "./Role";
 import { Departement } from "./Departement";
 
-
 export class Employe {
   id: any;
   numero: any;
@@ -31,6 +30,6 @@ export class Employe {
   manager: any;
   status: any;
   typeContrat: any;
-  role: Array<Role> = [];
-  departement: Array<Departement> = [];
+  role: Role | null = null;
+  departement: Departement | null = null;
 }

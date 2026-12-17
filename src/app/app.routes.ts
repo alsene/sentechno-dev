@@ -20,6 +20,7 @@ export const routes: Routes = [
   { path: 'parametres', title: 'Paramètres — Effectif', canActivate: [authGuard], loadComponent: () => import('./pages/settings.component').then((m) => m.SettingsComponent) },
   { path: 'configuration', title: 'Configuration — Effectif', canActivate: [authGuard], loadComponent: () => import('./parametrage/configuration/configuration.component').then((m) => m.ConfigurationComponent) },
   { path: 'employeurs', title: 'Employeurs — Effectif', canActivate: [authGuard], loadComponent: () => import('./employeur/employeur').then((m) => m.Employeur) },
+  { path: 'demandes-conge', title: 'Demandes de congé — Effectif', canActivate: [authGuard], loadComponent: () => import('./demande-conge/demande-conge.component').then((m) => m.DemandeCongeComponent) },
   { path: 'utilisateurs', title: 'Utilisateurs — Effectif', canActivate: [authGuard], loadComponent: () => import('./utilisateur/utilisateur.component').then((m) => m.UtilisateurComponent) },
   { path: 'contacts', title: 'Contacts — Effectif', canActivate: [authGuard], loadComponent: () => import('./pages/contacts.component').then((m) => m.ContactsComponent) },
   { path: 'a-propos', title: 'À propos — Effectif', canActivate: [authGuard], loadComponent: () => import('./pages/about.component').then((m) => m.AboutComponent) },

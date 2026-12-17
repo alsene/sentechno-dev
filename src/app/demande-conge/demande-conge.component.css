@@ -1,0 +1,247 @@
+.workflow-steps-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.step-pill {
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted-foreground);
+  border-radius: 16px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  appearance: none;
+}
+
+.step-pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.step-pill.active {
+  background: color-mix(in oklch, var(--primary) 10%, transparent);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.step-pill.done {
+  background: #eff8dc;
+}
+
+.workflow-progress {
+  width: 100%;
+  height: 8px;
+  background: var(--muted);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.workflow-progress-bar {
+  height: 100%;
+  background: var(--gradient);
+  transition: width 0.2s ease;
+}
+
+.question-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--card);
+  box-shadow: 0 10px 30px color-mix(in oklch, var(--primary) 6%, transparent);
+}
+
+.question-card.completed {
+  border-color: var(--primary);
+}
+
+.question-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.question-card-head h4 {
+  margin: 0 0 4px 0;
+}
+
+.question-card-head p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+
+.check-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--muted);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.check-icon.active {
+  background: var(--primary);
+}
+
+.workflow-subform {
+  display: grid;
+  gap: 12px;
+}
+
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.profile-form-grid .span-2 {
+  grid-column: span 2;
+}
+
+.profile-form-grid input[readonly] {
+  background: var(--muted);
+  color: var(--foreground);
+  cursor: default;
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.resume-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resume-card h5 {
+  margin: 0 0 2px;
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+.resume-item {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed color-mix(in oklch, var(--primary) 16%, var(--border));
+}
+
+.resume-item span {
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+
+.resume-item strong {
+  font-size: 0.9rem;
+  text-align: right;
+  color: var(--foreground);
+}
+
+.workflow-actions {
+  margin-top: 14px;
+}
+
+.workflow-alert {
+  margin-top: 12px;
+}
+
+.dossier-list-card {
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.dossier-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dossier-list-head h3 {
+  margin: 0;
+}
+
+.dossier-list-head p {
+  margin: 4px 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.84rem;
+}
+
+.table-min-760 {
+  min-width: 760px;
+}
+
+.action-header {
+  width: 118px;
+  text-align: center;
+  color: var(--primary);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.dossier-loading {
+  padding: 0 1.5rem 1rem;
+}
+
+@media (max-width: 960px) {
+  .profile-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resume-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .question-card {
+    padding: 12px;
+  }
+
+  .profile-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-form-grid .span-2 {
+    grid-column: auto;
+  }
+
+  .resume-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .resume-item strong {
+    text-align: left;
+  }
+
+  .dossier-list-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+

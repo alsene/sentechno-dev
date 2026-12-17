@@ -9,7 +9,15 @@ import { WorkflowEmployeData } from '../workflow-employe/workflow-employe.model'
 type WorkflowEmployePayload = Omit<WorkflowEmployeData, 'formation'> & {
   formation: Omit<WorkflowEmployeData['formation'], 'cvFile'>;
 };
-
+export interface Employe {
+  id: any;
+  nom: string;
+  prenom: string;
+  telephone?: string;
+  email?: string;
+  role?: string;
+  departement?: string;
+}
 @Injectable({
   providedIn: 'root'
 })
@@ -18,6 +26,7 @@ export class WorkflowEmployeService {
   private readonly apiUrl = environment.apiUrl;
   private readonly apiUrlAdmin = environment.pathApiAdmin;
   private dossiersRequest$?: Observable<WorkflowEmployeData[]>;
+  private employesRequest$?: Observable<Employe[]>;
 
   // Adjust this endpoint if your backend uses another route name.
   private readonly submitEndpoint = `${this.apiUrl}/${this.apiUrlAdmin}/ajouterDossierEmploye`;
@@ -35,6 +44,7 @@ export class WorkflowEmployeService {
 
     return this.dossiersRequest$;
   }
+
 
   submitWorkflow(data: WorkflowEmployeData): Observable<unknown> {
     const payload = this.toPayload(data);

@@ -45,6 +45,7 @@ export class AppShellComponent implements OnDestroy {
         { icon: 'settings', label: 'Paramètres', to: '/parametres', exact: false },
         { icon: 'sliders-horizontal', label: 'Configuration', to: '/configuration', exact: false },
         { icon: 'briefcase-business', label: 'Employeurs', to: '/employeurs', exact: false },
+        { icon: 'calendar-check', label: 'Demandes de congé', to: '/demandes-conge', exact: false },
         { icon: 'id-card', label: 'Profils', to: '/profils', exact: false },
         { icon: 'users-round', label: 'Utilisateurs', to: '/utilisateurs', exact: false },
       ],
