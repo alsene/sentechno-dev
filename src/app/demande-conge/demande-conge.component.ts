@@ -319,7 +319,7 @@ export class DemandeCongeComponent implements OnInit {
       telephone: raw.telephone ?? '',
       email: raw.email ?? '',
       role: raw.role ? { id: raw.role.id, libelle: raw.role.libelle } : null,
-      departement: raw.departement ? { id: raw.departement.id, libelle: raw.departement.libelle } : null
+      departement: raw.departement ? { id: raw.departement.id, libelle: raw.departement.libelle, description: raw.departement.description } : null
     };
   }
 

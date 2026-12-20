@@ -80,7 +80,7 @@ export class DepartementComponent implements OnInit {
   editDepartement(item: DepartementModel): void {
     this.departement = { ...item };
     this.isEditing = true;
-    this.editingIndex = this.departements.findIndex((departement) => departement.id === item.id);
+    this.editingIndex = this.departements.findIndex((departement) => departement.id === item.id)
   }
 
   supprimerDepartement(item: DepartementModel): void {
@@ -99,12 +99,11 @@ export class DepartementComponent implements OnInit {
       }
     });
   }
-
-  cancelEdit(): void {
-    this.isEditing = false;
-    this.editingIndex = null;
-    this.departement = { ...this.departementService.cancelEditer(), id: null, libelle: '' };
-  }
+   cancelEdit(): void {
+     this.isEditing = false;
+     this.editingIndex = null;
+     this.departement = new DepartementModel();
+   }
 
   private resetForm(): void {
     this.departement = new DepartementModel();

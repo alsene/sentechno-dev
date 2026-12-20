@@ -1,8 +1,8 @@
 export enum EmployerStatus {
   ACTIF = 'Actif',
   INACTIF = 'Inactif',
-  EN_CONGE = 'En conge',
-  TELETRAVAIL = 'Teletravail'
+  EN_CONGE = 'En congé',
+  TELETRAVAIL = 'Télétravail'
 }
 
 export enum EmployerTypeContrat {
@@ -22,7 +22,6 @@ export interface EmployerData {
   dateNaissance: string;
   telephone: string;
   dateEmbauche: string;
-  responsable: string;
   manager: boolean;
   status: EmployerStatus | '';
   typeContrat: EmployerTypeContrat | '';

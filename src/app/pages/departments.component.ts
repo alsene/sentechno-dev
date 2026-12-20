@@ -1,10 +1,15 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LucideDynamicIcon } from '@lucide/angular';
+import { Router } from '@angular/router';
 import { AppShellComponent } from '../components/app-shell.component';
 import { EmployeeService } from '../services/employee.service';
 import { ToastService } from '../services/toast.service';
 import { getInitials } from '../models/employee';
+import { DepartementsEmployes as DepartementsEmployesModel } from '../model/DepartementsEmployes';
+import { AuthService } from '../services/auth.service';
+import { DepartementService } from '../services/parametrage/departement.service';
 
 interface ExtraDepartment {
   name: string;
@@ -47,7 +52,18 @@ const departmentDetails: Record<string, { manager: string; description: string }
   selector: 'app-departments',
   imports: [AppShellComponent, FormsModule, LucideDynamicIcon],
   templateUrl: './departments.component.html' })
-export class DepartmentsComponent {
+export class DepartmentsComponent  implements OnInit{
+    private readonly auth = inject(AuthService);
+    private readonly router = inject(Router);
+    private readonly departementService = inject(DepartementService);
+
+    departementEmploye: DepartementsEmployesModel = new DepartementsEmployesModel();
+    departementsEmployes: DepartementsEmployesModel[] = [];
+    isEditing = false;
+    editingIndex: number | null = null;
+    pageSize = 10;
+    currentPage = 1;
+
   private readonly employeeService = inject(EmployeeService);
   private readonly toast = inject(ToastService);
   readonly employees = this.employeeService.employees;
@@ -61,6 +77,26 @@ export class DepartmentsComponent {
     manager: '',
     description: ''
   };
+  ngOnInit(): void {
+    if (!this.auth.isLoggedIn()) {
+      void this.router.navigate(['/login']);
+      return;
+    }
+    this.chargerDepartements();
+  }
+
+  chargerDepartements(): void {
+    this.departementService.getResponsableDepartements().subscribe({
+      next: (data) => {
+        this.departementsEmployes = data || [];
+        console.log('chargement des departements employes avec succès !', this.departementsEmployes);
+        this.currentPage = 1;
+      },
+      error: (erreur) => {
+        console.error('Erreur lors du chargement des departements employes :', erreur);
+      }
+    });
+  }
 
   get departments() {
     const names = Array.from(new Set([...this.employees().map((employee) => employee.department), ...this.extraDepartments.map((department) => department.name)])).sort();

@@ -7,40 +7,53 @@
     <span class="badge badge-secondary">{{ departements.length }} total</span>
   </div>
 
-  <div class="card-pad">
-    <form class="product-form-grid">
-      <label class="field" for="departement-libelle">
-        Libelle
-        <input
-          id="departement-libelle"
-          name="departementLibelle"
-          type="text"
-          class="input"
-          placeholder="Saisir le libelle"
-          [(ngModel)]="departement.libelle"
-        >
-      </label>
+   <div class="card-pad">
+     <form class="product-form-grid">
+       <label class="field" for="departement-libelle">
+         Libelle
+         <input
+           id="departement-libelle"
+           name="departementLibelle"
+           type="text"
+           class="input"
+           placeholder="Saisir le libelle"
+           [(ngModel)]="departement.libelle"
+         >
+       </label>
+       <label class="field" for="departement-description">
+         Libelle
+         <input
+           id="departement-description"
+           name="departementDescription"
+           type="text"
+           class="input"
+           placeholder="Saisir le description"
+           [(ngModel)]="departement.description"
+         >
+       </label>
 
-      <div class="form-actions departement-actions">
-        <button type="button" class="btn" (click)="enregistrerDepartement()">
-          {{ isEditing ? 'Modifier' : 'Enregistrer' }}
-        </button>
-        <button *ngIf="isEditing" type="button" class="btn btn-outline" (click)="cancelEdit()">Annuler</button>
-      </div>
-    </form>
-  </div>
+       <div class="form-actions departement-actions">
+         <button type="button" class="btn" (click)="enregistrerDepartement()">
+           {{ isEditing ? 'Modifier' : 'Enregistrer' }}
+         </button>
+         <button *ngIf="isEditing" type="button" class="btn btn-outline" (click)="cancelEdit()">Annuler</button>
+       </div>
+     </form>
+   </div>
 
   <div class="table-wrap" *ngIf="departements.length > 0; else noDepartements">
     <table class="table-min-560">
       <thead>
         <tr>
           <th>Departement</th>
+          <th>Description</th>
           <th class="text-right">Action</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let item of paginatedDepartements; trackBy: trackById">
           <td>{{ item.libelle }}</td>
+          <td>{{ item.description }}</td>
           <td class="actions-cell">
             <button (click)="editDepartement(item)" class="btn btn-sm btn-outline action-icon-btn" type="button" [attr.aria-label]="'Editer departement ' + item.libelle" title="Editer">
               <svg lucideIcon="pencil" size="16"></svg>
