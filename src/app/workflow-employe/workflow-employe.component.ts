@@ -88,7 +88,7 @@ export class WorkflowEmployeComponent implements OnInit {
     }
   }
 
-  async submit(): Promise<void> {
+    async submit(): Promise<void> {
     const canSubmitFromCurrentStep = this.isEditingDossier || this.isCurrentStep('recaputilatif');
     if (!canSubmitFromCurrentStep || !this.isCurrentStepValid() || this.isSubmitting) {
       return;
@@ -107,6 +107,8 @@ export class WorkflowEmployeComponent implements OnInit {
       this.toast.success(this.isEditingDossier ? 'Dossier employe modifie avec succes.' : 'Dossier employe envoye avec succes.');
       this.isEditingDossier = false;
       this.loadDossiersEmployes(true);
+      // Réinitialiser le formulaire après une soumission réussie
+      this.reset();
     } catch {
       this.submitted = false;
       this.submitError = this.isEditingDossier
@@ -116,7 +118,7 @@ export class WorkflowEmployeComponent implements OnInit {
     } finally {
       this.isSubmitting = false;
     }
-  }
+    }
 
   reset(): void {
     this.payload = this.createInitialPayload();
