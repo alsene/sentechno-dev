@@ -19,6 +19,7 @@ export interface EmployerData {
   numero:  string;
   nom: string;
   prenom: string;
+  soldeConges: string;
   dateNaissance: string;
   telephone: string;
   dateEmbauche: string;

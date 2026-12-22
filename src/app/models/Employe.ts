@@ -42,6 +42,7 @@ export class Employe {
   etude: Etude | null = null;
   adresses: Array<Adresse> = [];
   dateEmbauche: any;
+  soldeConges: any;
   manager: any;
   status: any;
   typeContrat: any;

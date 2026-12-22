@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink, Router} from '@angular/router';
 import { LucideDynamicIcon } from '@lucide/angular';
@@ -7,12 +6,9 @@ import { AuthService } from '../services/auth.service';
 import { AppShellComponent } from '../components/app-shell.component';
 import { EmployeeService } from '../services/employee.service';
 import { ToastService } from '../services/toast.service';
-import { EmployeeStatus, getInitials } from '../models/employee';
 import { downloadCsv } from '../core/csv';
-import { WorkflowEmployeComponent } from '../workflow-employe/workflow-employe.component';
 import { Employe as EmployeModel } from '../model/Employe';
-import { Departement} from '../model/Departement';
-import { Role} from '../model/Role';
+
 
 @Component({
   standalone: true,
@@ -26,7 +22,6 @@ export class EmployeesComponent {
   private readonly employeeService = inject(EmployeeService);
   private readonly toast = inject(ToastService);
   readonly employees = this.employeeService.employees;
-  readonly getInitials = getInitials;
 
   employe: EmployeModel = this.createEmptyEmploye();
   employes: EmployeModel[] = [];
@@ -59,6 +54,15 @@ export class EmployeesComponent {
       }
     });
   }
+  getInitialEmployes(prenom: string, nom: string): string {
+    const name = (prenom + ' ' + nom).trim();
+    return name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+  }
+
+  getInitials(manager: string): string {
+    return manager.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+  }
+
   private resetForm(): void {
     this.employe = this.createEmptyEmploye();
   }
@@ -72,6 +76,7 @@ export class EmployeesComponent {
       email: '',
       dateNaissance: '',
       telephone: '',
+      soldeConges: '',
       residant: false,
       etudiant: false,
       visiteur: false,
@@ -103,6 +108,7 @@ export class EmployeesComponent {
       email: item?.email ?? '',
       dateNaissance: item?.dateNaissance ?? '',
       telephone: item?.telephone ?? '',
+      soldeConges: item?.soldeConges ?? '',
       residant: item?.residant ?? false,
       etudiant: item?.etudiant ?? false,
       visiteur: item?.visiteur ?? false,

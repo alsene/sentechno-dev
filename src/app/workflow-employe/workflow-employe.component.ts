@@ -140,6 +140,7 @@ export class WorkflowEmployeComponent implements OnInit {
         prenom: employerRaw.prenom,
         dateNaissance: employerRaw.dateNaissance,
         dateEmbauche: employerRaw.dateEmbauche,
+        soldeConges: employerRaw.soldeConges,
         manager: employerRaw.manager,
         telephone: employerRaw.telephone,
         status: employerRaw.status,
@@ -195,6 +196,7 @@ export class WorkflowEmployeComponent implements OnInit {
             )
           ),
           telephone: this.pickFirstText(employerRaw.telephone, rootRaw.telephone),
+          soldeConges: this.pickFirstText(employerRaw.soldeConges, rootRaw.soldeConges),
           status: this.normalizeEmployerStatus(
             this.pickFirstValue(employerRaw.status, employerRaw.statut, employerRaw.employeeStatus, rootRaw.status)
           ),
@@ -475,6 +477,7 @@ export class WorkflowEmployeComponent implements OnInit {
         dateEmbauche: '',
         manager: false,
         telephone: '',
+        soldeConges: '',
         status: '',
         typeContrat: '',
         role: {
